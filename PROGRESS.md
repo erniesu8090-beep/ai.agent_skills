@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-11-23（管制機）
+> 最後更新：2026-12-06（住家開發機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔
 
 ## 一、目前階段
@@ -31,6 +31,7 @@
 18. 升級 `.agents/skills/skill-creator/` 為跨平台極簡強化版並統一單行 `description`（2026-11-14）：吸收整合三平台版核心腳本（`init_skill.py`、`quick_validate.py`、`package_skill.py`，不納入重型與缺檔之 `eval-viewer/` 與 `agents/`），補齊五大平台（Antigravity、Claude Code、Codex、OpenCode、Gemini App）規範，新增 24KB 上限、單行 `description` 嚴格檢查與 `--gemini` 白名單打包；同步將 `project/notebook-suite/SKILL.md` 改為單行 `description`，通過全庫 12/12 `--strict` 驗證與腳本實測。
 19. 吸收 `heydamir/unslop` 精華併入 `project/frontend-suite/`（2026-11-21）：經評估不整包引入（剔除 32KB 原文中的 Story video、RTL 與展示圖庫），將其 AI 味診斷表、Heavy/Light/No slop 分級、5 行方向門檻與 9 道順序翻修量化規範濃縮寫入 `project/frontend-suite/references/unslop-audit.md`（保留 CC BY 4.0 `@heydamir` 署名並與全域第 7 節美學協調），更新 `project/frontend-suite/SKILL.md` 雙模式分流與 `README.md` 來源說明，全庫驗證與全域部署回歸通過。
 20. 吸收 `Nutlope/hallmark` v2 去 AI 味精華並與 `unslop` 雙向整併至 `project/frontend-suite/`（2026-11-23）：整合 Pre-flight 真實素材盤點、Hero 先行隔離審查、Floor/Reflex/Finish 三級品質閘門與 Audit/Redesign/Study 模式至 `references/anti-slop-gates.md`；新增免 Node 相依的純 Python 靜態去 AI 味檢查腳本 `scripts/slop_lint.py`；於 `references/webapp-testing.md` 補齊多寬度 RWD 溢出檢查流程，並與 `unslop-audit.md` 之 9 步翻修順序完成 SKILL 路由整併，通過 `--strict` 驗證與樣本 HTML 實測。
+21. 吸收 `google-labs-code/stitch-skills`（Apache-2.0）離線精華併入 `project/frontend-suite/`（2026-12-06）：剔除與全域美學衝突之大圓角與無限微動畫，新增 `references/design-system-spec.md`（三維度氣氛光譜、`DESIGN.md` 七段式規格書範本、既有原始碼離線反推流程與口語轉 UI 術語對照表）；於 `references/anti-slop-gates.md` 與 `scripts/slop_lint.py` 補齊 `h-screen-ios-jump`、`ai-slash-year-label`、`scroll-filler-text`、`layout-thrashing-transition` 4 條靜態檢查規則，並同步更新 `SKILL.md`、`README.md` 與 `PROGRESS.md`。
 
 ## 二、使用者已確認的事
 
@@ -101,7 +102,7 @@
 | `D:\AI_Workspace\ai.agent_skills\global\opencode-runner` | opencode-runner | 自訂 | 調用 OpenCode CLI 唯讀審查與比對規範（全域技能母本，開發機與管制機通用） |
 | `D:\AI_Workspace\ai.agent_skills\global\system-remnant-audit` | system-remnant-audit | 自訂 | 四大 AI Agent 與 Windows Jump Lists 唯讀歷史殘骸健檢技能與 Python 腳本（全域技能母本） |
 | `D:\AI_Workspace\ai.agent_skills\global\codex-imagegen-bridge` | codex-imagegen-bridge | 自訂 | 跨工具調用 Codex CLI `$imagegen` 生圖橋接規範（部署至 Antigravity、Claude Code、OpenCode，採管線 `-` 防 stdin 卡死） |
-| `D:\AI_Workspace\ai.agent_skills\project\frontend-suite` | frontend-suite | Anthropic 官方 + `heydamir/unslop` + `Nutlope/hallmark` v2 | 前端 GUI 排版與去 AI 味五合一套件（涵蓋美學防套版、9 步有序翻修、`hallmark` Floor/Reflex/Finish 閘門與 Audit/Redesign 模式、`slop_lint.py` 靜態檢查、10 款主題色票、React+shadcn 單檔打包、Playwright 多寬度驗證） |
+| `D:\AI_Workspace\ai.agent_skills\project\frontend-suite` | frontend-suite | Anthropic 官方 + `heydamir/unslop` + `Nutlope/hallmark` v2 + `stitch-skills` 離線精華 | 前端 GUI 排版與去 AI 味五合一套件（涵蓋美學防套版、三維度氣氛光譜與 `DESIGN.md` 規格書／原始碼反推、9 步有序翻修、`hallmark` Floor/Reflex/Finish 閘門與 Audit/Redesign/Study 模式、`slop_lint.py` 靜態檢查、10 款主題色票、React+shadcn 單檔打包、Playwright 多寬度驗證） |
 | D:\AI_Workspace\ai.agent_skills\project\document-skills | document-skills | Anthropic 官方 | Office 與 PDF 全功能處理套件（Word 排版、Excel recalc 重算、PPT 生成、PDF 提取填表） |
 | D:\AI_Workspace\ai.agent_skills\project\cli-creator | cli-creator | OpenAI 官方 | 建立高品質、可由命令行直接調用、輸出穩定 JSON、具備良好錯誤代碼與伴生 Skill 的標準化 CLI 工具 |
 | D:\AI_Workspace\ai.agent_skills\project\gh-fix-ci | gh-fix-ci | OpenAI 官方 | 排查並修復 GitHub Actions 失敗的 PR checks，自動提取錯誤日誌摘要、擬定修復計畫並驗證 |
@@ -174,3 +175,4 @@
 | 2026-11-14 | 住家開發機 | 整合跨平台極簡強化版至 .agents/skills/skill-creator/（SKILL.md、init_skill.py、quick_validate.py、package_skill.py），補齊五大平台與 --gemini 打包支援，並將 project/notebook-suite/SKILL.md 改為單行 description 通過全庫 12/12 嚴格驗證 |
 | 2026-11-21 | 住家開發機 | 吸收 heydamir/unslop 精華新增 references/unslop-audit.md（5 行方向門檻與 9 步有序翻修規範），並更新 SKILL.md、README.md 與 PROGRESS.md |
 | 2026-11-23 | 管制機 | 吸收 Nutlope/hallmark v2 去 AI 味精華並整併 unslop 規範升級 project/frontend-suite/：新增 references/anti-slop-gates.md 與純 Python 腳本 scripts/slop_lint.py，完成 SKILL.md、design-principles.md、webapp-testing.md、README.md 與 PROGRESS.md 合併整併並推送 GitHub |
+| 2026-12-06 | 住家開發機 | 吸收 google-labs-code/stitch-skills 離線精華併入 project/frontend-suite/：新增 references/design-system-spec.md（三維度氣氛光譜、DESIGN.md 七段式範本、原始碼反推與口語轉 UI 對照），擴充 anti-slop-gates.md 與 slop_lint.py 4 條新規則，完成 SKILL.md、README.md 與 PROGRESS.md 更新與完整自動驗證 |

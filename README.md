@@ -26,7 +26,7 @@
 | `global/opencode-runner/` | OpenCode CLI Runner | 全域技能 | 自訂 | 提供 OpenCode 子代理唯讀審查（`--agent plan`）、防卡死調用（`< nul`）與動態工作池安全規範。 |
 | `global/system-remnant-audit/` | System Remnant Audit | 全域技能 | 自訂 | 一鍵唯讀盤點四大 AI Agent 家目錄（`.gemini`、`.claude`、`.codex`、`.config/opencode`）、Windows AppData 舊版快取與工作列 Jump Lists 歷史殘骸，先報清單再經確認移入回收筒。 |
 | `global/codex-imagegen-bridge/` | Codex Image Generation Bridge | 全域技能 | 自訂 | 跨工具（Antigravity、Claude Code、OpenCode）調用本機 `codex exec` + `$imagegen` 生圖橋接規範；採管線 `-` 傳參與無 BOM UTF-8 編碼防 stdin 卡死及 `codex.cmd` 引號拆參。 |
-| `project/frontend-suite/` | Frontend Suite (UI/UX, Anti-Slop, Theming & Testing) | 專案備用 | Anthropic 官方 + 社群精選 (`unslop` + `hallmark` v2) | 前端 GUI 排版與去 AI 味五合一套件：涵蓋美學防套版（frontend-design）、舊介面體檢與 9 步翻修（`unslop-audit`）、Hallmark v2 精華（Pre-flight、Hero 先行審查、Floor/Reflex/Finish 閘門、Audit/Redesign/Study 模式與純 Python `slop_lint.py` 靜態檢查）、10 款主題色票（theme-factory）、React 18 + shadcn 單檔打包，以及 Playwright 多寬度驗證。 |
+| `project/frontend-suite/` | Frontend Suite (UI/UX, Anti-Slop, Theming & Testing) | 專案備用 | Anthropic 官方 + 社群精選 (`unslop` + `hallmark` v2 + `stitch-skills` 離線精華) | 前端 GUI 排版與去 AI 味五合一套件：涵蓋美學防套版（frontend-design）、三維度氣氛光譜與 `DESIGN.md` 七段式規格書／原始碼反推（`design-system-spec`）、舊介面體檢與 9 步翻修（`unslop-audit`）、Hallmark v2 精華（Pre-flight、Hero 先行審查、Floor/Reflex/Finish 閘門、Audit/Redesign/Study 模式與純 Python `slop_lint.py` 靜態檢查）、10 款主題色票（theme-factory）、React 18 + shadcn 單檔打包，以及 Playwright 多寬度驗證。 |
 | `project/document-skills/` | Document Skills Suite (Office & PDF) | 專案備用 | Anthropic 官方 | Office 與 PDF 全功能處理套件：涵蓋 Word 排版、Excel 試算表與 recalc 公式重算、PPT 投影片生成、PDF 提取與表單填寫。 |
 | `project/notebook-suite/` | Notebook Suite (Jupyter & Colab GPU) | 專案備用 | OpenAI 官方 + 自訂 | Jupyter 與 Google Colab 雲端 GPU 筆記本全功能雙支柱套件：涵蓋 Colab 雲端 GPU（L4/A100/G4）互動表單骨架、獨立環境隔離、執行痕跡清理與 AST 語法驗證，以及本機實驗分析型（experiment）與教學導向型（tutorial）筆記本鷹架生成。 |
 | `project/cli-creator/` | CLI Creator | 專案備用 | OpenAI 官方 | 建立高品質、可由命令行直接調用、輸出穩定 JSON、具備良好錯誤代碼與伴生 Skill 的標準化 CLI 工具。 |
@@ -40,6 +40,7 @@
 > - **Hallmark v2**：吸收整合自 [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark)（MIT 授權）之去 AI 味品質閘門與操作模式精華。
 > - **OpenAI 官方**：引用自 OpenAI 官方開源技能庫 [openai/skills](https://github.com/openai/skills)。
 > - **社群精選**：`project/frontend-suite/references/unslop-audit.md` 改編並精簡自 Damir Sokolovsky（`@heydamir`）之 [`heydamir/unslop`](https://github.com/heydamir/unslop)（CC BY 4.0 授權）。
+> - **Stitch Skills（離線精華）**：`project/frontend-suite/references/design-system-spec.md` 與 `slop_lint.py` 4 條新增規則吸收並去 MCP 化改編自 Google Labs [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)（Apache-2.0 授權）。
 > - **自訂**：本工作區依特定工作流或跨引擎需求自研之專案與全域規範。
 
 ---
@@ -66,6 +67,8 @@ Copy-Item -Recurse project\document-skills ..\tw.stock_assistant\.agents\skills\
 Copy-Item -Recurse project\gemini-web-imagegen ..\media.projects\short.video_studio\.agents\skills\
 ```
 放入後隨該專案的 Git 倉庫進行提交與同步，完全不依賴外部全域環境。
+
+> **速查說明**：`frontend-suite` 的放置路徑與四種模式常用指令範例，可直接參閱 [`project/frontend-suite/USAGE.md`](project/frontend-suite/USAGE.md)（複製技能資料夾時會一併帶到目標專案內）。
 
 > **註**：本母本庫專案（`ai.agent_skills`）已於 `.agents/skills/skill-creator/` 保留單份極簡強化版技能製作工具（`SKILL.md`、`init_skill.py`、`quick_validate.py`、`package_skill.py`，支援 24KB 上限與單行 `description` 嚴格檢查及 `--gemini` 潔淨打包），常駐支援母本庫之技能擴充、格式驗證與打包。
 

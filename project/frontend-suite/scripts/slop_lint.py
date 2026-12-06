@@ -6,7 +6,7 @@
 
 檢查分級：
 - FLOOR（零容忍底線）：無障礙焦點、減少動態支援、viewport 設定、禁止 transition: all、禁止佔位假文案
-- REFLEX（AI 套版習慣警訊）：紫藍漸層、科技深藍/全頁純白底、過度大圓角、Emoji 當圖示、全大寫眉標、中點標籤、空連結
+- REFLEX（AI 套版習慣警訊）：紫藍漸層、科技深藍/全頁純白底、過度大圓角、Emoji 當圖示、全大寫眉標、中點標籤、空連結、h-screen/100vh 跳動、LABEL // YEAR 假工業標籤、Scroll 填充引導字、非合成屬性 transition
 """
 
 from __future__ import annotations
@@ -84,6 +84,21 @@ MIDDLE_DOT_META_RE = re.compile(
 )
 DEAD_LINK_RE = re.compile(
     r"""<a\b[^>]*\bhref\s*=\s*["']\s*#?\s*["']""",
+    re.IGNORECASE,
+)
+H_SCREEN_RE = re.compile(
+    r"(?:\bh-screen\b|(?<!min-)height\s*:\s*100vh\b)",
+    re.IGNORECASE,
+)
+SLASH_YEAR_LABEL_RE = re.compile(
+    r">\s*[A-Z][A-Z0-9\s\-_]{1,24}\s*//\s*20\d{2}\s*<",
+)
+SCROLL_FILLER_RE = re.compile(
+    r">\s*(?:scroll\s+(?:to\s+explore|down)|swipe\s+down|往下滑動(?:探索)?)\s*<",
+    re.IGNORECASE,
+)
+LAYOUT_TRANSITION_RE = re.compile(
+    r"\btransition(?:-property)?\s*:[^;{}]*\b(?:top|left|right|bottom|width|height)\b",
     re.IGNORECASE,
 )
 
@@ -292,6 +307,43 @@ def lint_content(content: str, suffix: str) -> list[Finding]:
             "dead-placeholder-link",
             "偵測到 href=\"#\" 或空 href 假連結，請補齊真實目標或改為語意化 button。",
         )
+        _add_matches(
+            findings,
+            content,
+            lines,
+            SLASH_YEAR_LABEL_RE,
+            "REFLEX",
+            "ai-slash-year-label",
+            "偵測到 LABEL // YEAR 假工業風標籤（常見 AI 套版破綻），建議改為有意義的真實資訊或移除。",
+        )
+        _add_matches(
+            findings,
+            content,
+            lines,
+            SCROLL_FILLER_RE,
+            "REFLEX",
+            "scroll-filler-text",
+            "偵測到無意義的「Scroll to explore / 往下滑動」填充引導字，建議移除並讓內容自然引導閱讀。",
+        )
+
+    _add_matches(
+        findings,
+        content,
+        lines,
+        H_SCREEN_RE,
+        "REFLEX",
+        "h-screen-ios-jump",
+        "偵測到 h-screen 或 height: 100vh，建議改用 min-h-[100dvh] 或 min-height: 100dvh，避免行動裝置瀏覽器工具列伸縮造成畫面跳動。",
+    )
+    _add_matches(
+        findings,
+        content,
+        lines,
+        LAYOUT_TRANSITION_RE,
+        "REFLEX",
+        "layout-thrashing-transition",
+        "偵測到對 top/left/width/height 等版面屬性做 transition，易造成重排卡頓，建議改用 transform 與 opacity。",
+    )
 
     return findings
 
