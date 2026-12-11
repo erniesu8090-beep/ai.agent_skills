@@ -54,9 +54,9 @@ deploy_skill() {
     fi
 }
 
-echo "[DEPLOY] 正在部署全域技能 (opencode-runner, system-remnant-audit, codex-imagegen-bridge)..."
+echo "[DEPLOY] 正在部署全域技能 (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm)..."
 
-for skill_name in opencode-runner system-remnant-audit; do
+for skill_name in opencode-runner system-remnant-audit notebooklm; do
     deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
     deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
     deploy_skill "$skill_name" "$HOME/.codex/skills/$skill_name"

@@ -6,9 +6,9 @@ cd /d "%~dp0"
 
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set "TS=%%i"
 
-echo [DEPLOY] Deploying global skills (opencode-runner, system-remnant-audit, codex-imagegen-bridge)...
+echo [DEPLOY] Deploying global skills (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm)...
 
-for %%S in (opencode-runner system-remnant-audit) do (
+for %%S in (opencode-runner system-remnant-audit notebooklm) do (
     call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
     call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
     call :deploy_skill "%%S" "%USERPROFILE%\.codex\skills\%%S" || goto :fail
