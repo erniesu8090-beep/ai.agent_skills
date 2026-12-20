@@ -6,9 +6,9 @@ cd /d "%~dp0"
 
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set "TS=%%i"
 
-echo [DEPLOY] Deploying global skills (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm)...
+echo [DEPLOY] Deploying global skills (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm, flash-model-align)...
 
-for %%S in (opencode-runner system-remnant-audit notebooklm) do (
+for %%S in (opencode-runner system-remnant-audit notebooklm flash-model-align) do (
     call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
     call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
     call :deploy_skill "%%S" "%USERPROFILE%\.codex\skills\%%S" || goto :fail
@@ -54,6 +54,12 @@ if exist "%SRC_DIR%\scripts" (
         if /i not "%%~xF"==".pyc" (
             call :sync_file "%%~fF" "%TARGET_DIR%\scripts\%%~nxF" || exit /b 1
         )
+    )
+)
+
+if exist "%SRC_DIR%\references" (
+    for %%F in ("%SRC_DIR%\references\*") do (
+        call :sync_file "%%~fF" "%TARGET_DIR%\references\%%~nxF" || exit /b 1
     )
 )
 exit /b 0

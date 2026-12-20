@@ -52,11 +52,18 @@ deploy_skill() {
             sync_file "$f" "$target_dir/scripts/$(basename "$f")"
         done
     fi
+
+    if [ -d "$src_dir/references" ]; then
+        for f in "$src_dir/references/"*; do
+            [ -f "$f" ] || continue
+            sync_file "$f" "$target_dir/references/$(basename "$f")"
+        done
+    fi
 }
 
-echo "[DEPLOY] 正在部署全域技能 (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm)..."
+echo "[DEPLOY] 正在部署全域技能 (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm, flash-model-align)..."
 
-for skill_name in opencode-runner system-remnant-audit notebooklm; do
+for skill_name in opencode-runner system-remnant-audit notebooklm flash-model-align; do
     deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
     deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
     deploy_skill "$skill_name" "$HOME/.codex/skills/$skill_name"

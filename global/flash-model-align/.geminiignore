@@ -1,0 +1,2 @@
+# 僅限本機執行的安全執行腳本，上傳 Gemini App 時排除（保留 SKILL.md 與 references/*.md）
+scripts/
