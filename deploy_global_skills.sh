@@ -52,6 +52,13 @@ deploy_skill() {
             sync_file "$f" "$target_dir/scripts/$(basename "$f")"
         done
     fi
+
+    if [ -d "$src_dir/references" ]; then
+        for f in "$src_dir/references/"*; do
+            [ -f "$f" ] || continue
+            sync_file "$f" "$target_dir/references/$(basename "$f")"
+        done
+    fi
 }
 
 is_controlled=0
@@ -65,7 +72,7 @@ esac
 
 if [ "$is_controlled" -eq 1 ]; then
     echo "[MODE] 管制機模式：僅部署至 Antigravity 與 OpenCode（略過 Claude Code、Codex 與 codex-imagegen-bridge）。"
-    for skill_name in opencode-runner system-remnant-audit notebooklm; do
+    for skill_name in opencode-runner system-remnant-audit notebooklm flash-model-align; do
         deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
         deploy_skill "$skill_name" "$HOME/.config/opencode/skills/$skill_name"
     done
@@ -77,7 +84,7 @@ if [ "$is_controlled" -eq 1 ]; then
     done
 else
     echo "[MODE] 標準開發機模式：部署至四大 Agent（Claude Code、Antigravity、Codex、OpenCode）。"
-    for skill_name in opencode-runner system-remnant-audit notebooklm; do
+    for skill_name in opencode-runner system-remnant-audit notebooklm flash-model-align; do
         deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
         deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
         deploy_skill "$skill_name" "$HOME/.codex/skills/$skill_name"

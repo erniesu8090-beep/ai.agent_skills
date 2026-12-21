@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-12-11（住家開發機）
+> 最後更新：2026-12-20（住家開發機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔
 
 ## 一、目前階段
@@ -33,6 +33,7 @@
 20. 吸收 `Nutlope/hallmark` v2 去 AI 味精華並與 `unslop` 雙向整併至 `project/frontend-suite/`（2026-11-23）：整合 Pre-flight 真實素材盤點、Hero 先行隔離審查、Floor/Reflex/Finish 三級品質閘門與 Audit/Redesign/Study 模式至 `references/anti-slop-gates.md`；新增免 Node 相依的純 Python 靜態去 AI 味檢查腳本 `scripts/slop_lint.py`；於 `references/webapp-testing.md` 補齊多寬度 RWD 溢出檢查流程，並與 `unslop-audit.md` 之 9 步翻修順序完成 SKILL 路由整併，通過 `--strict` 驗證與樣本 HTML 實測。
 21. 吸收 `google-labs-code/stitch-skills`（Apache-2.0）離線精華併入 `project/frontend-suite/`（2026-12-06）：剔除與全域美學衝突之大圓角與無限微動畫，新增 `references/design-system-spec.md`（三維度氣氛光譜、`DESIGN.md` 七段式規格書範本、既有原始碼離線反推流程與口語轉 UI 術語對照表）；於 `references/anti-slop-gates.md` 與 `scripts/slop_lint.py` 補齊 `h-screen-ios-jump`、`ai-slash-year-label`、`scroll-filler-text`、`layout-thrashing-transition` 4 條靜態檢查規則，並同步更新 `SKILL.md`、`README.md` 與 `PROGRESS.md`。
 22. 納管並濃縮繁中化 `global/notebooklm/`（`notebooklm-py` CLI v0.8.7，2026-12-11）：針對本機 `notebooklm.exe` v0.8.7 最新版官方技能進行濃縮繁中化，產出符合 24KB 上限與單行 `description` 規範之 `global/notebooklm/SKILL.md`（納入 `master_token.json` 無頭認證、`--passive` 唯讀診斷、`source wait` exit 2 vs `artifact`/`research wait` exit 1 區分、`language set` 權限邊界、`mind-map` 免 `artifact wait`、`--run-id` 並發研究、`usage`/`copy`/`collection`/`artifact retry` 新指令與 `resolve_chat_reference_passage()` Python API）；更新 `deploy_global_skills.bat` / `.sh`、`README.md` 與 `AGENTS.md`，並完成 `--strict` 驗證與四大 Agent 全域同步。
+23. 收錄全域技能 `global/flash-model-align/`（2026-12-20）：從參考資料夾完整收錄 `SKILL.md`、`.geminiignore`、`references/manifest_and_undo_guide.md` 與 `scripts/safe_ops.py`（排除 `__pycache__`），將 Windows Python 指令由 `py -3.13` 修正為跨版本相容的 `python`（相容 Python 3.10+）；升級 `deploy_global_skills.bat` / `.sh` 支援同步 `references/` 子目錄至四大 Agent，並同步更新 `AGENTS.md`、`README.md` 與通過驗證。
 
 ## 二、使用者已確認的事
 

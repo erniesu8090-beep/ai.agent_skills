@@ -22,7 +22,7 @@ if /i "%~1"=="--all" set "IS_CONTROLLED=0"
 
 if "%IS_CONTROLLED%"=="1" (
     echo [MODE] Controlled machine: deploying to Antigravity and OpenCode only ^(skipping Claude Code, Codex, and codex-imagegen-bridge^).
-    for %%S in (opencode-runner system-remnant-audit notebooklm) do (
+    for %%S in (opencode-runner system-remnant-audit notebooklm flash-model-align) do (
         call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
         call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
     )
@@ -30,7 +30,7 @@ if "%IS_CONTROLLED%"=="1" (
     call :remove_deprecated_skill "%USERPROFILE%\.config\opencode\skills\frontend-design"
 ) else (
     echo [MODE] Standard machine: deploying to all 4 agents ^(Claude Code, Antigravity, Codex, OpenCode^).
-    for %%S in (opencode-runner system-remnant-audit notebooklm) do (
+    for %%S in (opencode-runner system-remnant-audit notebooklm flash-model-align) do (
         call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
         call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
         call :deploy_skill "%%S" "%USERPROFILE%\.codex\skills\%%S" || goto :fail
@@ -75,6 +75,12 @@ if exist "%SRC_DIR%\scripts" (
         if /i not "%%~xF"==".pyc" (
             call :sync_file "%%~fF" "%TARGET_DIR%\scripts\%%~nxF" || exit /b 1
         )
+    )
+)
+
+if exist "%SRC_DIR%\references" (
+    for %%F in ("%SRC_DIR%\references\*") do (
+        call :sync_file "%%~fF" "%TARGET_DIR%\references\%%~nxF" || exit /b 1
     )
 )
 exit /b 0
