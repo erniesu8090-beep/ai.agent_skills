@@ -48,12 +48,16 @@
 
 ## 使用與部署方式
 
-### 1. 全域技能一鍵部署（本機四大 Agent）
+### 1. 全域技能一鍵部署（依電腦身分自動分流）
 若更新了全域技能（如 `global/opencode-runner`、`global/system-remnant-audit`、`global/codex-imagegen-bridge` 或 `global/notebooklm`），或在新電腦環境初始化：
 - **Windows**：雙擊或執行 `deploy_global_skills.bat`
 - **Linux / macOS**：執行 `sh deploy_global_skills.sh`
 
-腳本會自動將全域技能鏡像複製至三大 Agent 的全域目錄，具備內容比對（相同自動略過）、`.bak` 備份機制，並自動清理已下線的全域技能。
+腳本會自動偵測 `~/.gemini/GEMINI.md` 末行的 `THIS MACHINE: controlled` 標記（亦可手動傳入 `controlled` / `all` 參數覆寫）：
+- **開發機**：同步至四大 Agent 全域目錄（`codex-imagegen-bridge` 排除 Codex）。
+- **管制機**：僅同步至 Antigravity（`~/.gemini/config/skills/`）與 OpenCode（`~/.config/opencode/skills/`），略過無法安裝的 Claude Code、Codex 及 `codex-imagegen-bridge`。
+
+腳本會自動將全域技能鏡像複製至本機適用之 Agent 的全域目錄，具備內容比對（相同自動略過）、`.bak` 備份機制，並自動清理已下線的全域技能。
 
 ### 2. 專案專屬技能取用（本機各專案）
 當特定專案（如影音創作、前端網頁、辦公自動化或逆向專案）需要特定技能時，直接複製該技能資料夾至專案根目錄的 `.agents/skills/`：

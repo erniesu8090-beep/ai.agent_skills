@@ -17,8 +17,6 @@
 
 - 倉庫採用實體二分目錄結構：`global/`（全域通用技能）與 `project/`（專案專屬備用技能）。
 - 每個技能為該分類下的獨立子資料夾，根目錄必須具備 `SKILL.md`（包含 YAML frontmatter：name、description）。
-- 技能內容嚴禁硬編碼任何個人帳號、Cookie、API Key 或機密憑證。
-- 所有腳本開檔與輸出均嚴格使用 UTF-8 編碼。
 - 全域技能維護以本倉庫為單一真實來源（SSOT），全域部署一律透過本倉庫之 `deploy_global_skills.bat` / `deploy_global_skills.sh` 執行。
 
 ## 不可更動的部分
@@ -29,5 +27,5 @@
 
 1. 確認各技能目錄結構完整，`SKILL.md` 格式符合標準 frontmatter（可用 `python .agents/skills/skill-creator/scripts/quick_validate.py <skill_dir>` 驗證）。
 2. 檢查 Python 腳本語法正確與唯讀健檢可執行：`python -m py_compile project/gemini-web-imagegen/scripts/gemini_web_gen.py global/system-remnant-audit/scripts/audit_remnants.py` 及 `python global/system-remnant-audit/scripts/audit_remnants.py`。
-3. 執行全域技能部署測試：`cmd /c "echo. | deploy_global_skills.bat"`，確認四大全域目錄（Claude Code、Antigravity、Codex、OpenCode；其中 `codex-imagegen-bridge` 部署至 Claude Code、Antigravity、OpenCode 三家）複製正常且內容一致。
+3. 執行全域技能部署測試：`cmd /c "echo. | deploy_global_skills.bat"`，確認部署結果符合本機身分——開發機同步四大全域目錄（Claude Code、Antigravity、Codex、OpenCode；其中 `codex-imagegen-bridge` 部署至三家）；管制機（自動偵測 `GEMINI.md` 之 `THIS MACHINE: controlled` 或傳入 `controlled` 參數）僅同步 Antigravity 與 OpenCode 兩家，並略過 `codex-imagegen-bridge`。
 4. 確保無機密檔案（如 cookies.json、.env）被納入版控。

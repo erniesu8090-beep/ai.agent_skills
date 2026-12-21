@@ -6,25 +6,46 @@ cd /d "%~dp0"
 
 for /f %%i in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set "TS=%%i"
 
-echo [DEPLOY] Deploying global skills (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm)...
-
-for %%S in (opencode-runner system-remnant-audit notebooklm) do (
-    call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
-    call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
-    call :deploy_skill "%%S" "%USERPROFILE%\.codex\skills\%%S" || goto :fail
-    call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
+echo [DEPLOY] Checking machine profile...
+set "IS_CONTROLLED=0"
+if exist "%USERPROFILE%\.gemini\GEMINI.md" (
+    findstr /b /c:"THIS MACHINE: controlled" "%USERPROFILE%\.gemini\GEMINI.md" >nul 2>&1 && set "IS_CONTROLLED=1"
 )
+if /i "%~1"=="controlled" set "IS_CONTROLLED=1"
+if /i "%~1"=="--controlled" set "IS_CONTROLLED=1"
+if /i "%~1"=="home" set "IS_CONTROLLED=0"
+if /i "%~1"=="dev" set "IS_CONTROLLED=0"
+if /i "%~1"=="general" set "IS_CONTROLLED=0"
+if /i "%~1"=="sandbox" set "IS_CONTROLLED=0"
+if /i "%~1"=="all" set "IS_CONTROLLED=0"
+if /i "%~1"=="--all" set "IS_CONTROLLED=0"
 
-for %%S in (codex-imagegen-bridge) do (
-    call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
-    call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
-    call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
+if "%IS_CONTROLLED%"=="1" (
+    echo [MODE] Controlled machine: deploying to Antigravity and OpenCode only ^(skipping Claude Code, Codex, and codex-imagegen-bridge^).
+    for %%S in (opencode-runner system-remnant-audit notebooklm) do (
+        call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
+        call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
+    )
+    call :remove_deprecated_skill "%USERPROFILE%\.gemini\config\skills\frontend-design"
+    call :remove_deprecated_skill "%USERPROFILE%\.config\opencode\skills\frontend-design"
+) else (
+    echo [MODE] Standard machine: deploying to all 4 agents ^(Claude Code, Antigravity, Codex, OpenCode^).
+    for %%S in (opencode-runner system-remnant-audit notebooklm) do (
+        call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
+        call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
+        call :deploy_skill "%%S" "%USERPROFILE%\.codex\skills\%%S" || goto :fail
+        call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
+    )
+    for %%S in (codex-imagegen-bridge) do (
+        call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
+        call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
+        call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
+    )
+    call :remove_deprecated_skill "%USERPROFILE%\.claude\skills\frontend-design"
+    call :remove_deprecated_skill "%USERPROFILE%\.gemini\config\skills\frontend-design"
+    call :remove_deprecated_skill "%USERPROFILE%\.codex\skills\frontend-design"
+    call :remove_deprecated_skill "%USERPROFILE%\.config\opencode\skills\frontend-design"
 )
-
-call :remove_deprecated_skill "%USERPROFILE%\.claude\skills\frontend-design"
-call :remove_deprecated_skill "%USERPROFILE%\.gemini\config\skills\frontend-design"
-call :remove_deprecated_skill "%USERPROFILE%\.codex\skills\frontend-design"
-call :remove_deprecated_skill "%USERPROFILE%\.config\opencode\skills\frontend-design"
 
 echo.
 echo [DONE] Global skills deployed successfully.

@@ -54,28 +54,48 @@ deploy_skill() {
     fi
 }
 
-echo "[DEPLOY] 正在部署全域技能 (opencode-runner, system-remnant-audit, codex-imagegen-bridge, notebooklm)..."
+is_controlled=0
+if [ -f "$HOME/.gemini/GEMINI.md" ] && grep -q "^THIS MACHINE: controlled" "$HOME/.gemini/GEMINI.md" 2>/dev/null; then
+    is_controlled=1
+fi
+case "$1" in
+    controlled|--controlled) is_controlled=1 ;;
+    home|dev|general|sandbox|all|--all) is_controlled=0 ;;
+esac
 
-for skill_name in opencode-runner system-remnant-audit notebooklm; do
-    deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
-    deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
-    deploy_skill "$skill_name" "$HOME/.codex/skills/$skill_name"
-    deploy_skill "$skill_name" "$HOME/.config/opencode/skills/$skill_name"
-done
-
-for skill_name in codex-imagegen-bridge; do
-    deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
-    deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
-    deploy_skill "$skill_name" "$HOME/.config/opencode/skills/$skill_name"
-done
-
-# 移除已下線的全域技能
-for dep_dir in "$HOME/.claude/skills/frontend-design" "$HOME/.gemini/config/skills/frontend-design" "$HOME/.codex/skills/frontend-design" "$HOME/.config/opencode/skills/frontend-design"; do
-    if [ -d "$dep_dir" ]; then
-        rm -rf "$dep_dir"
-        echo "[REMOVED] $dep_dir"
-    fi
-done
+if [ "$is_controlled" -eq 1 ]; then
+    echo "[MODE] 管制機模式：僅部署至 Antigravity 與 OpenCode（略過 Claude Code、Codex 與 codex-imagegen-bridge）。"
+    for skill_name in opencode-runner system-remnant-audit notebooklm; do
+        deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
+        deploy_skill "$skill_name" "$HOME/.config/opencode/skills/$skill_name"
+    done
+    for dep_dir in "$HOME/.gemini/config/skills/frontend-design" "$HOME/.config/opencode/skills/frontend-design"; do
+        if [ -d "$dep_dir" ]; then
+            rm -rf "$dep_dir"
+            echo "[REMOVED] $dep_dir"
+        fi
+    done
+else
+    echo "[MODE] 標準開發機模式：部署至四大 Agent（Claude Code、Antigravity、Codex、OpenCode）。"
+    for skill_name in opencode-runner system-remnant-audit notebooklm; do
+        deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
+        deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
+        deploy_skill "$skill_name" "$HOME/.codex/skills/$skill_name"
+        deploy_skill "$skill_name" "$HOME/.config/opencode/skills/$skill_name"
+    done
+    for skill_name in codex-imagegen-bridge; do
+        deploy_skill "$skill_name" "$HOME/.claude/skills/$skill_name"
+        deploy_skill "$skill_name" "$HOME/.gemini/config/skills/$skill_name"
+        deploy_skill "$skill_name" "$HOME/.config/opencode/skills/$skill_name"
+    done
+    # 移除已下線的全域技能
+    for dep_dir in "$HOME/.claude/skills/frontend-design" "$HOME/.gemini/config/skills/frontend-design" "$HOME/.codex/skills/frontend-design" "$HOME/.config/opencode/skills/frontend-design"; do
+        if [ -d "$dep_dir" ]; then
+            rm -rf "$dep_dir"
+            echo "[REMOVED] $dep_dir"
+        fi
+    done
+fi
 
 echo ""
 echo "[DONE] 全域技能部署完成。"
