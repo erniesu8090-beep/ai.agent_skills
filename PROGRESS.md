@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-12-20（住家開發機）
+> 最後更新：2026-12-27（住家開發機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔
 
 ## 一、目前階段
@@ -34,6 +34,7 @@
 21. 吸收 `google-labs-code/stitch-skills`（Apache-2.0）離線精華併入 `project/frontend-suite/`（2026-12-06）：剔除與全域美學衝突之大圓角與無限微動畫，新增 `references/design-system-spec.md`（三維度氣氛光譜、`DESIGN.md` 七段式規格書範本、既有原始碼離線反推流程與口語轉 UI 術語對照表）；於 `references/anti-slop-gates.md` 與 `scripts/slop_lint.py` 補齊 `h-screen-ios-jump`、`ai-slash-year-label`、`scroll-filler-text`、`layout-thrashing-transition` 4 條靜態檢查規則，並同步更新 `SKILL.md`、`README.md` 與 `PROGRESS.md`。
 22. 納管並濃縮繁中化 `global/notebooklm/`（`notebooklm-py` CLI v0.8.7，2026-12-11）：針對本機 `notebooklm.exe` v0.8.7 最新版官方技能進行濃縮繁中化，產出符合 24KB 上限與單行 `description` 規範之 `global/notebooklm/SKILL.md`（納入 `master_token.json` 無頭認證、`--passive` 唯讀診斷、`source wait` exit 2 vs `artifact`/`research wait` exit 1 區分、`language set` 權限邊界、`mind-map` 免 `artifact wait`、`--run-id` 並發研究、`usage`/`copy`/`collection`/`artifact retry` 新指令與 `resolve_chat_reference_passage()` Python API）；更新 `deploy_global_skills.bat` / `.sh`、`README.md` 與 `AGENTS.md`，並完成 `--strict` 驗證與四大 Agent 全域同步。
 23. 收錄全域技能 `global/flash-model-align/`（2026-12-20）：從參考資料夾完整收錄 `SKILL.md`、`.geminiignore`、`references/manifest_and_undo_guide.md` 與 `scripts/safe_ops.py`（排除 `__pycache__`），將 Windows Python 指令由 `py -3.13` 修正為跨版本相容的 `python`（相容 Python 3.10+）；升級 `deploy_global_skills.bat` / `.sh` 支援同步 `references/` 子目錄至四大 Agent，並同步更新 `AGENTS.md`、`README.md` 與通過驗證。
+24. 全套收錄 `google-gemini/demolab`、`frontend-suite` 升格全域並取消暖米白寫死（2026-12-27）：將 `project/frontend-suite/` 整包移至 `global/frontend-suite/`，整合 `gemini-frontend-design`（首屏依用途分流、3 字級紀律、`tabular-nums`、零裝飾雜訊與依主題選色）並放寬 `SKILL.md`、`anti-slop-gates.md`、`design-system-spec.md`、`unslop-audit.md` 與 `slop_lint.py` 寫死之暖米白/炭黑預設與純白底警告；收錄 `global/deep-research/`、`project/research-visuals/`（在地化生圖優先順序）與 `project/nano-banana-parallax/`（拆分 `references/parallax-engineering.md` 使主 `SKILL.md` 低於 24KB）；升級 `deploy_global_skills.bat`/`.sh` 支援 `USAGE.md`、`themes/`、`examples/` 並聯動更新 `ai.agent_rules`。
 
 ## 二、使用者已確認的事
 
@@ -178,3 +179,5 @@
 | 2026-11-21 | 住家開發機 | 吸收 heydamir/unslop 精華新增 references/unslop-audit.md（5 行方向門檻與 9 步有序翻修規範），並更新 SKILL.md、README.md 與 PROGRESS.md |
 | 2026-11-23 | 管制機 | 吸收 Nutlope/hallmark v2 去 AI 味精華並整併 unslop 規範升級 project/frontend-suite/：新增 references/anti-slop-gates.md 與純 Python 腳本 scripts/slop_lint.py，完成 SKILL.md、design-principles.md、webapp-testing.md、README.md 與 PROGRESS.md 合併整併並推送 GitHub |
 | 2026-12-06 | 住家開發機 | 吸收 google-labs-code/stitch-skills 離線精華併入 project/frontend-suite/：新增 references/design-system-spec.md（三維度氣氛光譜、DESIGN.md 七段式範本、原始碼反推與口語轉 UI 對照），擴充 anti-slop-gates.md 與 slop_lint.py 4 條新規則，完成 SKILL.md、README.md 與 PROGRESS.md 更新與完整自動驗證 |
+| 2026-12-27 | 住家開發機 | 升級 `deploy_global_skills.bat` / `.sh` 支援自動偵測 Claude Code 與 Codex（未安裝者自動 `[SKIP]` 不建目錄，無 Codex 時略過 `codex-imagegen-bridge`），新增 `--all` 強制全裝與 `NO_PAUSE` 環境變數，並與 `ai.agent_rules` 連動對齊 |
+| 2026-12-27 | 住家開發機 | 聯動 ai.agent_rules 全套收錄 google-gemini/demolab：將 frontend-suite 整合 gemini-frontend-design 並取消寫死暖米白/炭黑後整包升格至 global/；新增 global/deep-research、project/research-visuals 與 project/nano-banana-parallax（拆分 parallax-engineering.md 低於 24KB）；升級 deploy_global_skills.bat/.sh 並完成驗證與本機實裝 |

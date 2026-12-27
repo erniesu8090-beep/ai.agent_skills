@@ -14,8 +14,8 @@
 
 | 技能分類 | 範圍與生命週期 | 存放與部署方式 | 收錄技能 |
 |---|---|---|---|
-| **全域技能 (Global)** | 跨所有專案通用、所有 Agent 隨時調用的規範與核心能力。 | 由本倉庫一鍵部署至使用者全域目錄：<br>• `~/.claude/skills/`<br>• `~/.gemini/config/skills/`<br>• `~/.codex/skills/`（不含 `codex-imagegen-bridge`）<br>• `~/.config/opencode/skills/` | • `global/opencode-runner/`<br>• `global/system-remnant-audit/`<br>• `global/codex-imagegen-bridge/`<br>• `global/notebooklm/`<br>• `global/flash-model-align/` |
-| **專案專屬技能 (Project-specific)** | 僅特定業務專案會用到的專用工具與流程母本。 | 平時於本倉庫作為**備用範本**；當特定專案需要時，複製至該專案的 `.agents/skills/` 內隨專案 Git 倉庫版控。 | • `project/frontend-suite/`<br>• `project/document-skills/`<br>• `project/notebook-suite/`<br>• `project/cli-creator/`<br>• `project/gh-fix-ci/`<br>• `project/gemini-web-imagegen/`<br>• `project/google-flow-bridge/`<br>• `project/threejs/` |
+| **全域技能 (Global)** | 跨所有專案通用、所有 Agent 隨時調用的規範與核心能力。 | 由本倉庫一鍵部署至使用者全域目錄：<br>• `~/.claude/skills/`<br>• `~/.gemini/config/skills/`<br>• `~/.codex/skills/`（不含 `codex-imagegen-bridge`）<br>• `~/.config/opencode/skills/` | • `global/opencode-runner/`<br>• `global/system-remnant-audit/`<br>• `global/codex-imagegen-bridge/`<br>• `global/notebooklm/`<br>• `global/flash-model-align/`<br>• `global/frontend-suite/`<br>• `global/deep-research/` |
+| **專案專屬技能 (Project-specific)** | 僅特定業務專案會用到的專用工具與流程母本。 | 平時於本倉庫作為**備用範本**；當特定專案需要時，複製至該專案的 `.agents/skills/` 內隨專案 Git 倉庫版控。 | • `project/document-skills/`<br>• `project/notebook-suite/`<br>• `project/cli-creator/`<br>• `project/gh-fix-ci/`<br>• `project/gemini-web-imagegen/`<br>• `project/google-flow-bridge/`<br>• `project/threejs/`<br>• `project/research-visuals/`<br>• `project/nano-banana-parallax/` |
 
 ---
 
@@ -28,7 +28,10 @@
 | `global/codex-imagegen-bridge/` | Codex Image Generation Bridge | 全域技能 | 自訂 | 跨工具（Antigravity、Claude Code、OpenCode）調用本機 `codex exec` + `$imagegen` 生圖橋接規範；採管線 `-` 傳參與無 BOM UTF-8 編碼防 stdin 卡死及 `codex.cmd` 引號拆參。 |
 | `global/notebooklm/` | NotebookLM Automation (`notebooklm-py`) | 全域技能 | 社群精選 (`teng-lin/notebooklm-py`) | 透過 `notebooklm` CLI 與 Python API 自動化操作 Google NotebookLM：認證檢查與隔離、來源匯入與深度研究、問答引用、產出並匯出 Podcast、影片、簡報 PPTX、資訊圖表、心智圖、資料表與測驗學習卡。 |
 | `global/flash-model-align/` | Flash Model Align | 全域技能 | 自訂 | 高速／輕量模型與 Gemini App 執行檔案整理、改名、去重與資料清洗時的五步安全護欄，含唯讀盤點預設方案表、三檔位對齊開關、防「一句 OK 爆衝」、可還原 JSON manifest 執行器 `safe_ops.py` 與兩段式隔離區。 |
-| `project/frontend-suite/` | Frontend Suite (UI/UX, Anti-Slop, Theming & Testing) | 專案備用 | Anthropic 官方 + 社群精選 (`unslop` + `hallmark` v2 + `stitch-skills` 離線精華) | 前端 GUI 排版與去 AI 味五合一套件：涵蓋美學防套版（frontend-design）、三維度氣氛光譜與 `DESIGN.md` 七段式規格書／原始碼反推（`design-system-spec`）、舊介面體檢與 9 步翻修（`unslop-audit`）、Hallmark v2 精華（Pre-flight、Hero 先行審查、Floor/Reflex/Finish 閘門、Audit/Redesign/Study 模式與純 Python `slop_lint.py` 靜態檢查）、10 款主題色票（theme-factory）、React 18 + shadcn 單檔打包，以及 Playwright 多寬度驗證。 |
+| `global/frontend-suite/` | Frontend Suite (UI/UX, Anti-Slop, Theming & Testing) | 全域技能 | Anthropic 官方 + Google `demolab` (`gemini-frontend-design`) + `unslop` + `hallmark` v2 + `stitch-skills` | 前端 GUI 排版與去 AI 味五合一套件：已整包升格為全域技能並取消寫死暖米白/炭黑；整合 `gemini-frontend-design` 首屏格式分流、3 字級紀律與零裝飾雜訊、三維度氣氛光譜與 `DESIGN.md` 七段式規格書、9 步翻修、Hallmark v2 品質閘門與純 Python `slop_lint.py`、10 款主題色票、React 18 + shadcn 單檔打包與 Playwright 多寬度驗證。 |
+| `global/deep-research/` | Deep Research | 全域技能 | Google Gemini (`google-gemini/demolab`) | 平行派發多個 `research`/`browser` 子代理調查複雜主題、查證一手來源與原始數據，最後彙整成附可點擊引用與「未解分歧」區塊的報告（零外部 API 依賴）。 |
+| `project/research-visuals/` | Research Visuals | 專案備用 | Google Gemini (`google-gemini/demolab`, 在地化) | 研究報告減法視覺化工具：`deep-research` 搭檔，表格保留原生 Markdown/HTML、精確數據圖表以純 HTML/SVG 搭無頭 Chrome 2x 截圖、硬體剖面採透明去背圖＋HTML 細線標註；附 `scripts/nb3.py`（有 `GEMINI_API_KEY` 時使用，否則依全域規則第 9 節或退回 HTML/SVG）。 |
+| `project/nano-banana-parallax/` | Nano Banana Parallax | 專案備用 | Google Gemini (`google-gemini/demolab`) | 打造捲動驅動之 4K 多層 2.5D 視差敘事網站（需 Node.js + `sharp` + Playwright 與 Nano Banana 3 原生透明 PNG API）。 |
 | `project/document-skills/` | Document Skills Suite (Office & PDF) | 專案備用 | Anthropic 官方 | Office 與 PDF 全功能處理套件：涵蓋 Word 排版、Excel 試算表與 recalc 公式重算、PPT 投影片生成、PDF 提取與表單填寫。 |
 | `project/notebook-suite/` | Notebook Suite (Jupyter & Colab GPU) | 專案備用 | OpenAI 官方 + 自訂 | Jupyter 與 Google Colab 雲端 GPU 筆記本全功能雙支柱套件：涵蓋 Colab 雲端 GPU（L4/A100/G4）互動表單骨架、獨立環境隔離、執行痕跡清理與 AST 語法驗證，以及本機實驗分析型（experiment）與教學導向型（tutorial）筆記本鷹架生成。 |
 | `project/cli-creator/` | CLI Creator | 專案備用 | OpenAI 官方 | 建立高品質、可由命令行直接調用、輸出穩定 JSON、具備良好錯誤代碼與伴生 Skill 的標準化 CLI 工具。 |
@@ -42,7 +45,8 @@
 > - **Hallmark v2**：吸收整合自 [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark)（MIT 授權）之去 AI 味品質閘門與操作模式精華。
 > - **OpenAI 官方**：引用自 OpenAI 官方開源技能庫 [openai/skills](https://github.com/openai/skills)。
 > - **社群精選**：`project/frontend-suite/references/unslop-audit.md` 改編並精簡自 Damir Sokolovsky（`@heydamir`）之 [`heydamir/unslop`](https://github.com/heydamir/unslop)（CC BY 4.0 授權）。
-> - **Stitch Skills（離線精華）**：`project/frontend-suite/references/design-system-spec.md` 與 `slop_lint.py` 4 條新增規則吸收並去 MCP 化改編自 Google Labs [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)（Apache-2.0 授權）。
+> - **Google Gemini DemoLab**：`global/deep-research/`、`global/frontend-suite/references/gemini-frontend-design.md`、`project/research-visuals/` 與 `project/nano-banana-parallax/` 收錄或改編自 [`google-gemini/demolab`](https://github.com/google-gemini/demolab)（Apache-2.0 授權）。
+> - **Stitch Skills（離線精華）**：`global/frontend-suite/references/design-system-spec.md` 與 `slop_lint.py` 4 條新增規則吸收並去 MCP 化改編自 Google Labs [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)（Apache-2.0 授權）。
 > - **自訂**：本工作區依特定工作流或跨引擎需求自研之專案與全域規範。
 
 ---
@@ -50,7 +54,7 @@
 ## 使用與部署方式
 
 ### 1. 全域技能一鍵部署（依電腦身分自動分流）
-若更新了全域技能（如 `global/opencode-runner`、`global/system-remnant-audit`、`global/codex-imagegen-bridge`、`global/notebooklm` 或 `global/flash-model-align`），或在新電腦環境初始化：
+若更新了全域技能（如 `global/opencode-runner`、`global/system-remnant-audit`、`global/codex-imagegen-bridge`、`global/notebooklm`、`global/flash-model-align`、`global/frontend-suite` 或 `global/deep-research`），或在新電腦環境初始化：
 - **Windows**：雙擊或執行 `deploy_global_skills.bat`
 - **Linux / macOS**：執行 `sh deploy_global_skills.sh`
 
@@ -74,7 +78,7 @@ Copy-Item -Recurse project\gemini-web-imagegen ..\media.projects\short.video_stu
 ```
 放入後隨該專案的 Git 倉庫進行提交與同步，完全不依賴外部全域環境。
 
-> **速查說明**：`frontend-suite` 的放置路徑與四種模式常用指令範例，可直接參閱 [`project/frontend-suite/USAGE.md`](project/frontend-suite/USAGE.md)（複製技能資料夾時會一併帶到目標專案內）。
+> **速查說明**：`frontend-suite` 已升格為全域技能並同步至四大 Agent；常用模式指令範例可直接參閱 [`global/frontend-suite/USAGE.md`](global/frontend-suite/USAGE.md)。
 
 > **註**：本母本庫專案（`ai.agent_skills`）已於 `.agents/skills/skill-creator/` 保留單份極簡強化版技能製作工具（`SKILL.md`、`init_skill.py`、`quick_validate.py`、`package_skill.py`，支援 24KB 上限與單行 `description` 嚴格檢查及 `--gemini` 潔淨打包），常駐支援母本庫之技能擴充、格式驗證與打包。
 

@@ -6,7 +6,7 @@
 ## 專案用途
 
 各 AI Agent（Claude Code、Antigravity、OpenCode）的技能母本庫（與 `ai.agent_rules` 規則母本庫對稱）。
-集中維護全域技能母本（`global/opencode-runner`、`global/system-remnant-audit`、`global/codex-imagegen-bridge`、`global/notebooklm`、`global/flash-model-align`）與專案備用技能母本（`project/` 辦公文檔、前端GUI套件、生圖、影音等），供跨專案複用與部署。
+集中維護全域技能母本（`global/opencode-runner`、`global/system-remnant-audit`、`global/codex-imagegen-bridge`、`global/notebooklm`、`global/flash-model-align`、`global/frontend-suite`、`global/deep-research`）與專案備用技能母本（`project/` 辦公文檔、研究視覺化、視差敘事、生圖、影音等），供跨專案複用與部署。
 
 ## 目標執行環境
 
@@ -26,6 +26,6 @@
 ## 修改後的驗證方式
 
 1. 確認各技能目錄結構完整，`SKILL.md` 格式符合標準 frontmatter（可用 `python .agents/skills/skill-creator/scripts/quick_validate.py <skill_dir>` 驗證）。
-2. 檢查 Python 腳本語法正確與唯讀健檢可執行：`python -m py_compile project/gemini-web-imagegen/scripts/gemini_web_gen.py global/system-remnant-audit/scripts/audit_remnants.py global/flash-model-align/scripts/safe_ops.py` 及 `python global/system-remnant-audit/scripts/audit_remnants.py`。
-3. 執行全域技能部署測試：`cmd /c "echo. | deploy_global_skills.bat"`，確認部署結果符合本機身分——開發機同步四大全域目錄（Claude Code、Antigravity、Codex、OpenCode；其中 `codex-imagegen-bridge` 部署至三家）；管制機（自動偵測 `GEMINI.md` 之 `THIS MACHINE: controlled` 或傳入 `controlled` 參數）僅同步 Antigravity 與 OpenCode 兩家，並略過 `codex-imagegen-bridge`。
+2. 檢查 Python 腳本語法正確與唯讀健檢可執行：`python -m py_compile project/gemini-web-imagegen/scripts/gemini_web_gen.py global/system-remnant-audit/scripts/audit_remnants.py global/flash-model-align/scripts/safe_ops.py global/frontend-suite/scripts/slop_lint.py project/research-visuals/scripts/nb3.py` 及 `python global/system-remnant-audit/scripts/audit_remnants.py`。
+3. 執行全域技能部署測試：`cmd /c "echo. | deploy_global_skills.bat"`，確認部署結果符合本機身分——非管制機自動偵測 Claude Code 與 Codex（有裝才部署至 `~/.claude/skills/` 與 `~/.codex/skills/`，有裝 Codex 才部署 `codex-imagegen-bridge`；加 `--all` 可強制全裝四大目錄）；管制機（自動偵測 `GEMINI.md` 之 `THIS MACHINE: controlled` 或傳入 `controlled` 參數）僅同步 Antigravity 與 OpenCode 兩家，並略過 `codex-imagegen-bridge`。支援 `NO_PAUSE=1` 略過結束暫停。
 4. 確保無機密檔案（如 cookies.json、.env）被納入版控。

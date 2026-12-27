@@ -15,7 +15,7 @@
 ### Step 1：任務導向定調（Built from the Job）
 - 開工前先依 `references/design-system-spec.md` 以**三維度氣氛光譜**（`Density` 密度 / `Variance` 變化度 / `Motion` 動效強度，各 1–10 分）定調；**Density > 7** 時強制數字採等寬字體並以 `border-top` 細線取代堆疊卡片。
 - 依照使用者頁面的**實際工作任務**選擇資訊架構，而不是倒過來套用漂亮版面：
-  - **工具／數據儀表板**：優先採用全域規則之暖米白底（`#FAF7F2` / `#F6F4EE`）、石墨深炭灰（`#1E2022`）、暖灰細線（`#E5E0D5`）、克制圓角（`rounded-md`）與高資訊密度狀態邊條。
+  - **工具／數據儀表板**：依主題選色（參考 `references/gemini-frontend-design.md`）；暖米白底（`#FAF7F2` / `#F6F4EE`）、石墨深炭灰（`#1E2022`）與暖灰細線（`#E5E0D5`）僅作為未指定風格時的選用參考，不強制寫死。
   - **簡報／品牌／多風格網頁**：從 `themes/*.md` 挑選合適色票，或依 `references/theme-factory.md` 與專案調性從零建立自訂 `:root` token（Custom 模式）。
 
 ### Step 2：Hero 先行隔離審查（Hero-First Isolation）
@@ -40,7 +40,7 @@
 | 等級 | 定位 | 核心檢查項目 | 處置原則 |
 |---|---|---|---|
 | **Floor（底線）** | **零容忍**，違反即判定不合格 | 1. 互動元件必須具備 `:focus-visible` 鍵盤焦點框<br>2. 含動態/轉場時必須提供 `@media (prefers-reduced-motion: reduce)` 或 `motion-reduce:`<br>3. HTML 完整頁面必須具備 `<meta name="viewport" ...>`<br>4. 嚴禁使用 `transition: all`，須明確指定動畫屬性<br>5. 色彩對比度達標、手機版無橫向破版<br>6. 嚴禁殘留 `Lorem ipsum`、假公司或捏造的統計指標 | **必須修到過**，不得略過或放寬 |
-| **Reflex（警訊）** | **AI 常見套版習慣**，預設攔截 | 1. 紫藍漸層背景或按鈕（`from-indigo/purple` + `to-blue`）<br>2. 預設科技深藍（`#0F172A`）或全頁純白刺眼底（`#FFFFFF`）<br>3. 過度使用大圓角（`rounded-2xl` / `rounded-3xl` 泡泡感）<br>4. 在標題、按鈕、導覽內直接用 Emoji 當圖示<br>5. 標題上方硬加高字距全大寫眉標（ALL-CAPS eyebrow）<br>6. 用中點 `·` 串接多段標籤（如 `Fast · Simple · AI`）<br>7. 出現 `href="#"` 空連結或無作用的假表單<br>8. 同質化三欄等寬特色卡網格、卡片包卡片<br>9. 全螢幕誤用 `h-screen` / `100vh`（改用 `min-h-[100dvh]` 防手機瀏覽器工具列跳動）<br>10. 假工業風 `LABEL // YEAR` 標籤（如 `SYSTEM // 2025`）<br>11. 無意義的「Scroll to explore / 往下滑動」引導字<br>12. 對非合成屬性（`top`/`left`/`width`/`height`）做動畫，應改用 `transform` 與 `opacity` | **預設應清除**；僅當使用者明確指定該視覺風格時，才可附註原因保留 |
+| **Reflex（警訊）** | **AI 常見套版習慣**，預設攔截 | 1. 紫藍漸層背景或按鈕（`from-indigo/purple` + `to-blue`）<br>2. 預設科技深藍（`#0F172A`）配紫霓虹，或未依主題思考的無腦暖米白配陶土橘套版<br>3. 過度使用大圓角（`rounded-2xl` / `rounded-3xl` 泡泡感）<br>4. 在標題、按鈕、導覽內直接用 Emoji 當圖示<br>5. 標題上方硬加高字距全大寫眉標（ALL-CAPS eyebrow）<br>6. 用中點 `·` 串接多段標籤（如 `Fast · Simple · AI`）<br>7. 出現 `href="#"` 空連結或無作用的假表單<br>8. 同質化三欄等寬特色卡網格、卡片包卡片<br>9. 全螢幕誤用 `h-screen` / `100vh`（改用 `min-h-[100dvh]` 防手機瀏覽器工具列跳動）<br>10. 假工業風 `LABEL // YEAR` 標籤（如 `SYSTEM // 2025`）<br>11. 無意義的「Scroll to explore / 往下滑動」引導字<br>12. 對非合成屬性（`top`/`left`/`width`/`height`）做動畫，應改用 `transform` 與 `opacity` | **預設應清除**；僅當使用者明確指定該視覺風格時，才可附註原因保留 |
 | **Finish（工藝）** | **細節打磨**，不阻擋交付但顯質感 | 1. 行長控制（正文 `< 80` 字元，理想 `65ch`）與版面垂直節奏<br>2. 數字欄位使用 `tabular-nums` 等寬對齊<br>3. 操作狀態回饋與錯誤提示一致（按鈕寫「儲存變更」，提示寫「已儲存」）<br>4. 輸入框標籤置頂（不用浮動標籤）、載入狀態以骨架屏取代轉圈圈<br>5. 補齊空狀態（Empty State）與行內錯誤提示，且元素維持非重疊空間分隔 | 於收尾階段順手精修 |
 
 ---

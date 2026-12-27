@@ -245,16 +245,7 @@ def lint_content(content: str, suffix: str) -> list[Finding]:
         TECH_SLATE_DARK_RE,
         "REFLEX",
         "ai-default-slate-dark",
-        "偵測到預設科技深藍（#0F172A / slate-900）；依去 AI 味規範建議改用石墨深炭灰（#1E2022）或主題指定色。",
-    )
-    _add_matches(
-        findings,
-        content,
-        lines,
-        PURE_WHITE_BG_RE,
-        "REFLEX",
-        "pure-white-surface",
-        "偵測到純白背景（#FFFFFF / bg-white）；高資訊密度介面建議改用暖米白（#FAF7F2 / #F6F4EE）降低刺眼感。",
+        "偵測到預設科技深藍（#0F172A / slate-900）；建議改用符合主題的自訂深色或淺色色票，避免預設科技深藍。",
     )
 
     rounded_matches = list(HEAVY_ROUNDED_RE.finditer(content))

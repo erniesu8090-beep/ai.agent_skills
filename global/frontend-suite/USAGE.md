@@ -1,28 +1,30 @@
 # frontend-suite 使用說明（給人看的速查表）
 
-> 本檔案隨 `frontend-suite/` 資料夾一起複製到各專案使用；AI 讀取的正式規格在同目錄的 `SKILL.md`。
+> 本技能已升格為**全域技能**，由 `ai.agent_skills/deploy_global_skills.bat`（或 `.sh`）自動同步至四大 AI Agent 全域目錄；AI 讀取的正式規格在同目錄的 `SKILL.md`。
 
 ---
 
-## 一、放置路徑與複製方式
+## 一、全域安裝位置
 
-務必放在目標專案的 **`.agents\skills\frontend-suite\`**（注意 `agents` 有 **s**，且須放在 `skills\` 子目錄下；放成 `.agent\` 會掃描不到）：
+執行 `deploy_global_skills.bat`（Windows）或 `sh deploy_global_skills.sh`（Linux/macOS）後，會自動部署至：
+- Antigravity：`~/.gemini/config/skills/frontend-suite/`
+- Claude Code：`~/.claude/skills/frontend-suite/`
+- Codex：`~/.codex/skills/frontend-suite/`
+- OpenCode：`~/.config/opencode/skills/frontend-suite/`
+
+目錄結構：
 
 ```text
-<目標專案根目錄>\.agents\skills\frontend-suite\
+<Agent 全域技能目錄>\frontend-suite\
   ├── SKILL.md
   ├── USAGE.md
   ├── references\
   ├── scripts\
-  └── themes\
+  ├── themes\
+  └── examples\
 ```
 
-在 `ai.agent_skills` 根目錄執行複製範例（PowerShell）：
-```powershell
-Copy-Item -Recurse project\frontend-suite ..\你的專案\.agents\skills\
-```
-
-> **提醒**：剛複製進專案後，建議**開一個新對話**（或在現有對話中直接說「請先讀 `.agents/skills/frontend-suite/SKILL.md`」），讓 Antigravity、Claude Code、Codex 或 OpenCode 重新載入技能清單。
+> **提醒**：剛部署更新後，建議**開一個新對話**（或直接說「請先讀 `frontend-suite` 技能」），讓 Agent 重新載入最新版本。
 
 ---
 
