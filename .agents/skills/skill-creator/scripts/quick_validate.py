@@ -26,6 +26,7 @@ ALLOWED_PROPERTIES = {
     "compatibility",
 }
 GEMINI_WHITELIST_EXTS = {".pdf", ".csv", ".py", ".txt", ".md"}
+GEMINI_CONTROL_FILES = {".geminiignore"}
 SYSTEM_JUNK_NAMES = {".ds_store", "thumbs.db"}
 SYSTEM_JUNK_DIRS = {"__pycache__", ".git", ".venv", "venv", "node_modules"}
 EXTRANEOUS_DOCS = {
@@ -162,6 +163,7 @@ def _validate_metadata_fields(
     frontmatter: dict[str, object],
     multiline_keys: set[str],
     allow_multiline: bool,
+    dir_name: str,
     errors: list[str],
     warnings: list[str],
 ) -> None:
@@ -186,6 +188,8 @@ def _validate_metadata_fields(
             errors.append(f"技能名稱 '{name}' 不可由 '-' 開頭／結尾或包含連續 '--'")
         if len(name) > MAX_SKILL_NAME_LENGTH:
             errors.append(f"技能名稱長度為 {len(name)} 字元，超過上限 {MAX_SKILL_NAME_LENGTH}")
+        elif name != dir_name:
+            errors.append(f"技能名稱 '{name}' 與資料夾名稱 '{dir_name}' 不一致")
 
     desc_val = frontmatter.get("description")
     if desc_val is None or not str(desc_val).strip():
@@ -252,7 +256,11 @@ def _scan_directory_hygiene(
             junk_found.append(rel_str)
             continue
 
-        if item.suffix.lower() not in GEMINI_WHITELIST_EXTS and rel_parts[0] not in {"evals"}:
+        if (
+            item.name not in GEMINI_CONTROL_FILES
+            and item.suffix.lower() not in GEMINI_WHITELIST_EXTS
+            and rel_parts[0] not in {"evals"}
+        ):
             non_gemini_files.append(rel_str)
 
         try:
@@ -334,7 +342,9 @@ def inspect_skill(
     frontmatter, multiline_keys, parse_errors = parse_frontmatter(content)
     errors.extend(parse_errors)
     if not parse_errors:
-        _validate_metadata_fields(frontmatter, multiline_keys, allow_multiline, errors, warnings)
+        _validate_metadata_fields(
+            frontmatter, multiline_keys, allow_multiline, target.name, errors, warnings
+        )
         stats["name"] = str(frontmatter.get("name", ""))
 
     _scan_directory_hygiene(target, strict, errors, warnings)

@@ -15,6 +15,7 @@ import argparse
 import fnmatch
 import sys
 import zipfile
+from datetime import UTC, datetime
 from pathlib import Path
 
 try:
@@ -33,7 +34,7 @@ EXCLUDE_DIRS = {
     "__MACOSX",
 }
 ROOT_EXCLUDE_DIRS = {"evals"}
-EXCLUDE_FILES = {".DS_Store", "Thumbs.db", ".env"}
+EXCLUDE_FILES = {".DS_Store", "Thumbs.db", ".env", ".geminiignore"}
 EXCLUDE_GLOBS = ("*.pyc", "*.pyo", "*.bak", "*.bak_*", ".env.*")
 
 
@@ -52,6 +53,55 @@ def should_exclude(rel_to_skill: Path) -> bool:
     return any(fnmatch.fnmatch(name, pattern) for pattern in EXCLUDE_GLOBS)
 
 
+def _load_gemini_ignore(skill_dir: Path) -> list[str]:
+    """讀取技能根目錄下的 .geminiignore（忽略空行與 # 註解）。"""
+    ignore_file = skill_dir / ".geminiignore"
+    if not ignore_file.is_file():
+        return []
+    patterns: list[str] = []
+    for raw_line in ignore_file.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line and not line.startswith("#"):
+            patterns.append(line)
+    return patterns
+
+
+def _matches_gemini_ignore(rel_to_skill: Path, patterns: list[str]) -> bool:
+    """判斷相對路徑是否符合 .geminiignore 排除規則。"""
+    if not patterns:
+        return False
+    posix = rel_to_skill.as_posix()
+    for rule in patterns:
+        if rule.endswith("/"):
+            dir_name = rule.rstrip("/")
+            if posix.startswith(rule) or dir_name in rel_to_skill.parts:
+                return True
+        elif fnmatch.fnmatch(posix, rule) or fnmatch.fnmatch(rel_to_skill.name, rule):
+            return True
+    return False
+
+
+def _write_utc_entry(
+    zipf: zipfile.ZipFile, file_path: Path, arcname: str, utc_now: datetime
+) -> None:
+    """以 UTC 時間戳寫入 ZIP 項目，避免非 UTC 時區剛修改的檔案被掃描器誤判為未來時間。"""
+    zinfo = zipfile.ZipInfo.from_file(file_path, arcname)
+    mtime_utc = min(datetime.fromtimestamp(file_path.stat().st_mtime, tz=UTC), utc_now)
+    if mtime_utc.year < 1980:
+        zinfo.date_time = (1980, 1, 1, 0, 0, 0)
+    else:
+        zinfo.date_time = (
+            mtime_utc.year,
+            mtime_utc.month,
+            mtime_utc.day,
+            mtime_utc.hour,
+            mtime_utc.minute,
+            mtime_utc.second,
+        )
+    zinfo.compress_type = zipfile.ZIP_DEFLATED
+    zipf.writestr(zinfo, file_path.read_bytes())
+
+
 def package_skill(
     skill_path: str | Path,
     output_dir: str | Path | None = None,
@@ -60,6 +110,7 @@ def package_skill(
     wrap_dir: bool = False,
     extension: str = ".zip",
     skip_validate: bool = False,
+    quiet: bool = False,
 ) -> Path | None:
     """驗證並將技能資料夾打包為潔淨壓縮檔，回傳輸出路徑或 None。"""
     target = Path(skill_path).resolve()
@@ -71,16 +122,19 @@ def package_skill(
         return None
 
     if not skip_validate:
-        print("[CHECK] 執行嚴格打包前驗證...")
+        if not quiet:
+            print("[CHECK] 執行嚴格打包前驗證...")
         report = inspect_skill(target, strict=True)
-        for warn in report.warnings:
-            print(f"[WARN] {warn}")
+        if not quiet:
+            for warn in report.warnings:
+                print(f"[WARN] {warn}")
         if not report.valid:
             for err in report.errors:
                 print(f"[ERROR] {err}")
-            print("[FAIL] 驗證未通過，已中止打包。")
+            print(f"[FAIL] {target.name} 驗證未通過，已中止打包。")
             return None
-        print(f"[OK] {report.message}\n")
+        if not quiet:
+            print(f"[OK] {report.message}\n")
 
     out_root = Path(output_dir).resolve() if output_dir else Path.cwd()
     out_root.mkdir(parents=True, exist_ok=True)
@@ -94,6 +148,8 @@ def package_skill(
     non_whitelist_in_zip: list[str] = []
 
     try:
+        utc_now = datetime.now(UTC)
+        gemini_ignore = _load_gemini_ignore(target) if gemini_only else []
         with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED) as zipf:
             for file_path in sorted(target.rglob("*")):
                 if not file_path.is_file():
@@ -101,6 +157,10 @@ def package_skill(
                 rel_to_skill = file_path.relative_to(target)
                 if should_exclude(rel_to_skill):
                     skipped_files.append(rel_to_skill.as_posix())
+                    continue
+
+                if gemini_only and _matches_gemini_ignore(rel_to_skill, gemini_ignore):
+                    skipped_files.append(f"{rel_to_skill.as_posix()} (.geminiignore)")
                     continue
 
                 if gemini_only and file_path.suffix.lower() not in GEMINI_WHITELIST_EXTS:
@@ -113,7 +173,7 @@ def package_skill(
                 arcname = (
                     (Path(target.name) / rel_to_skill) if wrap_dir else rel_to_skill
                 ).as_posix()
-                zipf.write(file_path, arcname)
+                _write_utc_entry(zipf, file_path, arcname, utc_now)
                 added_files.append(arcname)
     except OSError as exc:
         print(f"[ERROR] 建立壓縮檔失敗：{exc}")
@@ -122,6 +182,12 @@ def package_skill(
     if not added_files:
         print("[ERROR] 沒有任何檔案被納入壓縮包。")
         return None
+
+    if quiet:
+        print(
+            f"[PACK] {archive_path.name} ({len(added_files)} files, skipped {len(skipped_files)})"
+        )
+        return archive_path
 
     print(f"[OK] 已打包 {len(added_files)} 個檔案 -> {archive_path}")
     for item in added_files:
@@ -170,6 +236,12 @@ def main() -> int:
         action="store_true",
         help="跳過驗證直接打包（僅供除錯使用）",
     )
+    parser.add_argument(
+        "-q",
+        "--quiet",
+        action="store_true",
+        help="精簡輸出：僅在失敗時顯示錯誤，成功時每個技能只印一行摘要",
+    )
     args = parser.parse_args()
 
     result = package_skill(
@@ -179,6 +251,7 @@ def main() -> int:
         wrap_dir=args.wrap_dir,
         extension=args.ext,
         skip_validate=args.skip_validate,
+        quiet=args.quiet,
     )
     return 0 if result else 1
 

@@ -1,6 +1,6 @@
 ---
 name: research-visuals
-description: Research report visuals turning verified evidence into subtractive charts, diagrams, hardware cutaways, editorial or science illustrations, and maps using HTML/SVG or Gemini image tools. Keep tables native; skip visuals on text-only asks or when prose suffices.
+description: "研究報告減法視覺化工具，將查證後的數據與證據轉為精確 HTML/SVG 圖表、架構圖、硬體剖面圖或科普插畫（表格維持原生文字）。Research report visuals turning verified evidence into subtractive charts, diagrams, cutaways, illustrations, and maps."
 license: Apache-2.0
 metadata:
   author: Google Gemini

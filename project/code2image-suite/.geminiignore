@@ -1,0 +1,2 @@
+# 上傳 Gemini App（--gemini 打包）時排除僅限本機執行的輔助腳本
+scripts/

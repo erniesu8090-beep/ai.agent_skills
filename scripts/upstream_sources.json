@@ -1,0 +1,363 @@
+{
+  "updated_at": "2026-12-28",
+  "sources": [
+    {
+      "id": "hallmark",
+      "target_skill": "project/frontend-suite",
+      "repo": "Nutlope/hallmark",
+      "branch": "main",
+      "baseline_sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "baseline_date": "2026-11-11T11:56:04Z",
+      "integrated_into": [
+        "references/design-principles.md",
+        "references/theme-factory.md"
+      ],
+      "notes": "Page Anatomy、Quality Gates 與部分量化設計原則"
+    },
+    {
+      "id": "impeccable",
+      "target_skill": "project/frontend-suite",
+      "repo": "pbakaus/impeccable",
+      "branch": "main",
+      "baseline_sha": "baf94cc174f06237455ae511b7c0fff5ee38390f",
+      "baseline_date": "2026-12-25T14:54:36Z",
+      "integrated_into": [
+        "references/design-principles.md",
+        "references/ux-audit-and-steering.md"
+      ],
+      "notes": "Surface Modes (Persuade/Operate)、The Floor、方向調控詞彙與認知負荷評分"
+    },
+    {
+      "id": "superdesign-skill",
+      "target_skill": "project/frontend-suite",
+      "repo": "superdesigndev/superdesign-skill",
+      "branch": "main",
+      "baseline_sha": "f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b",
+      "baseline_date": "2026-08-21T05:23:23Z",
+      "integrated_into": [
+        "SKILL.md",
+        "references/design-principles.md"
+      ],
+      "notes": "跨對話 DESIGN.md / .superdesign/design-system.md 視覺記憶規範"
+    },
+    {
+      "id": "taste-skill",
+      "target_skill": "project/frontend-suite",
+      "repo": "Leonxlnx/taste-skill",
+      "branch": "main",
+      "baseline_sha": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "baseline_date": "2026-12-17T22:29:58Z",
+      "integrated_into": [
+        "references/design-principles.md"
+      ],
+      "notes": "Second-Gen Copy Tells 二代 AI 文案破綻清單"
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "target_skill": "project/frontend-suite",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "main",
+      "baseline_sha": "ec6f956a4c4aff66d1ff1e6eec879010ef582746",
+      "baseline_date": "2026-12-25T16:09:01Z",
+      "integrated_into": [
+        "scripts/search.py",
+        "data/*.csv",
+        "references/theme-factory.md"
+      ],
+      "notes": "11 領域離線 BM25 設計知識庫資料集與檢索器設計"
+    },
+    {
+      "id": "unslop",
+      "target_skill": "project/frontend-suite",
+      "repo": "heydamir/unslop",
+      "branch": "main",
+      "baseline_sha": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+      "baseline_date": "2026-12-18T15:01:00Z",
+      "integrated_into": [
+        "references/design-principles.md",
+        "references/theme-factory.md"
+      ],
+      "notes": "9-Pass Redline Workflow、Graphite/Warm/Ink 階調與嵌套圓角公式 (CC BY 4.0)"
+    },
+    {
+      "id": "anthropics-skills-frontend",
+      "target_skill": "project/frontend-suite",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "paths": {
+        "skills/frontend-design": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+        "skills/theme-factory": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+        "skills/web-artifacts-builder": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+        "skills/webapp-testing": "b9e19e6f44773509fbdd7001d77ff41a49a486c1"
+      },
+      "baseline_date": "2026-11-10T00:00:00Z",
+      "integrated_into": [
+        "SKILL.md",
+        "themes/*",
+        "references/web-artifacts.md",
+        "references/webapp-testing.md",
+        "scripts/init-artifact.sh",
+        "scripts/bundle-artifact.sh",
+        "scripts/with_server.py"
+      ],
+      "notes": "Anthropic 官方前端四套件母本（依各子目錄獨立追蹤）"
+    },
+    {
+      "id": "anthropics-skills-documents",
+      "target_skill": "project/document-skills",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "paths": {
+        "skills/docx": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "skills/xlsx": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "skills/pptx": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "skills/pdf": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064"
+      },
+      "baseline_date": "2026-11-21T21:50:12Z",
+      "integrated_into": [
+        "SKILL.md",
+        "references/docx.md",
+        "references/xlsx.md",
+        "references/pptx.md",
+        "references/pdf*.md",
+        "scripts/*"
+      ],
+      "notes": "Anthropic 官方辦公文檔四件套（2026-11-10 收納並合併共用 scripts/office/）"
+    },
+    {
+      "id": "anthropics-skills-skill-creator",
+      "target_skill": ".agents/skills/skill-creator",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "paths": {
+        "skills/skill-creator": "b9e19e6f44773509fbdd7001d77ff41a49a486c1"
+      },
+      "baseline_date": "2026-11-10T00:00:00Z",
+      "integrated_into": [
+        "SKILL.md",
+        "scripts/*",
+        "eval-viewer/*",
+        "agents/*"
+      ],
+      "notes": "Anthropic 官方 skill-creator 母本（已改造成 Antigravity/OpenCode/Gemini App 三平台版並與 .agents/skills/skill-creator 同步）"
+    },
+    {
+      "id": "demolab-frontend-design",
+      "target_skill": "project/frontend-suite",
+      "repo": "google-gemini/demolab",
+      "branch": "main",
+      "paths": {
+        "skills/gemini-frontend-design": "dbb8bb45b23a2bd19c61223559b1e2ba84c18089"
+      },
+      "baseline_date": "2026-11-10T11:38:06Z",
+      "integrated_into": [
+        "references/design-principles.md",
+        "references/theme-factory.md"
+      ],
+      "notes": "Google Gemini DemoLab 前端設計規範（無 50/50 制式 Hero、3 字級紀律、破除暖米色反射、禁按鈕牆與裝飾標籤）"
+    },
+    {
+      "id": "demolab-research-visuals",
+      "target_skill": "project/document-skills",
+      "repo": "google-gemini/demolab",
+      "branch": "main",
+      "paths": {
+        "skills/research-visuals": "01886bff281fadf0a36313f3143607b8ac2ae78c"
+      },
+      "baseline_date": "2026-12-18T03:54:43Z",
+      "integrated_into": [
+        "references/engineering-report-style.md"
+      ],
+      "notes": "Google Gemini DemoLab 減法數據圖表與 2x Headless SVG 截圖驗收規範"
+    },
+    {
+      "id": "demolab-deep-research",
+      "target_skill": "project/deep-research",
+      "repo": "google-gemini/demolab",
+      "branch": "main",
+      "paths": {
+        "skills/deep-research": "9bef797b69706773337eabb5bbf7dd9245ee3b3f"
+      },
+      "baseline_date": "2026-12-21T22:41:47Z",
+      "integrated_into": [
+        "SKILL.md"
+      ],
+      "notes": "Google Gemini DemoLab 多子代理平行深度研究技能（繁中在地化與去世代模型代號）"
+    },
+    {
+      "id": "diagram-design",
+      "target_skill": "project/code2image-suite",
+      "repo": "cathrynlavery/diagram-design",
+      "branch": "main",
+      "baseline_sha": "aadb0331b392a43329d6bae45f5976e22a519a24",
+      "baseline_date": "2026-12-22T19:59:32Z",
+      "integrated_into": [
+        "references/editorial-diagrams.md"
+      ],
+      "notes": "54 種出版級 HTML+SVG 靜態圖表、4px grid 與 6 項正交連線紅線（MIT）"
+    },
+    {
+      "id": "anthropics-skills-visuals",
+      "target_skill": "project/code2image-suite",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "paths": {
+        "skills/canvas-design": "b9e19e6f44773509fbdd7001d77ff41a49a486c1",
+        "skills/algorithmic-art": "b9e19e6f44773509fbdd7001d77ff41a49a486c1"
+      },
+      "baseline_date": "2026-04-20T21:38:16Z",
+      "integrated_into": [
+        "references/poster-and-generative-art.md"
+      ],
+      "notes": "Anthropic 官方海報靜圖排版（canvas-design）與 p5.js 確定性生成藝術（algorithmic-art）"
+    },
+    {
+      "id": "excalidraw-diagram-skill",
+      "target_skill": "project/code2image-suite",
+      "repo": "coleam00/excalidraw-diagram-skill",
+      "branch": "main",
+      "baseline_sha": "8646fcc9f74f38539c6cdb4c969723336a96ddcd",
+      "baseline_date": "2026-03-01T13:36:15Z",
+      "integrated_into": [
+        "references/excalidraw-diagrams.md"
+      ],
+      "notes": "可編輯 .excalidraw v2 JSON、Evidence Artifacts 與 Playwright 讀圖稽核迴圈"
+    },
+    {
+      "id": "openai-web-data-visualization",
+      "target_skill": "project/code2image-suite",
+      "repo": "openai/plugins",
+      "branch": "main",
+      "paths": {
+        "plugins/build-web-data-visualization": "cd0fccd4ed62dded584c16246685b232d7bfe7f6"
+      },
+      "baseline_date": "2026-06-08T21:01:52Z",
+      "integrated_into": [
+        "references/data-visualization.md"
+      ],
+      "notes": "OpenAI 官方數據視覺化選型、視覺批判、統計不確定性與 UML/架構圖精華"
+    },
+    {
+      "id": "hyperframes-skills",
+      "target_skill": "project/code2video-suite",
+      "repo": "heygen-com/hyperframes",
+      "branch": "main",
+      "paths": {
+        "skills": "3d8598f5de9c9db6e2a878e04d5c8af2186edf0f"
+      },
+      "baseline_date": "2026-12-26T00:45:27Z",
+      "integrated_into": [
+        "references/hyperframes-guide.md"
+      ],
+      "notes": "HeyGen 開源免訂閱 HTML/CSS/GSAP 直出 MP4 與互動 Slideshow（Apache-2.0）"
+    },
+    {
+      "id": "remotion-skills",
+      "target_skill": "project/code2video-suite",
+      "repo": "remotion-dev/skills",
+      "branch": "main",
+      "paths": {
+        "skills": "2d814248b8204fd4ee081ec67a8d334f020a3b88"
+      },
+      "baseline_date": "2026-12-21T15:11:14Z",
+      "integrated_into": [
+        "references/remotion-guide.md"
+      ],
+      "notes": "Remotion React 公式算幀技能（個人/≤3人免費，4人以上營利公司商用須付費授權）"
+    },
+    {
+      "id": "manim-skill",
+      "target_skill": "project/code2video-suite",
+      "repo": "adithya-s-k/manim_skill",
+      "branch": "main",
+      "baseline_sha": "cef045011722d285692e3381d12d4d637da56e18",
+      "baseline_date": "2026-01-23T16:30:41Z",
+      "integrated_into": [
+        "references/manim-guide.md"
+      ],
+      "notes": "Manim CE 純 Python 數學/科學推演動畫與 manim-composer 規劃工作流（MIT）"
+    },
+    {
+      "id": "threejs-skills",
+      "target_skill": "project/code2video-suite",
+      "repo": "CloudAI-X/threejs-skills",
+      "branch": "main",
+      "baseline_sha": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+      "baseline_date": "2026-12-23T18:37:15Z",
+      "integrated_into": [
+        "references/threejs-and-gif-guide.md"
+      ],
+      "notes": "現代 Three.js / WebGPU r188 模組架構、棄用清單與效能防呆（MIT）"
+    },
+    {
+      "id": "openai-game-studio-3d",
+      "target_skill": "project/code2video-suite",
+      "repo": "openai/plugins",
+      "branch": "main",
+      "paths": {
+        "plugins/game-studio": "cd0fccd4ed62dded584c16246685b232d7bfe7f6"
+      },
+      "baseline_date": "2026-06-08T21:01:52Z",
+      "integrated_into": [
+        "references/threejs-and-gif-guide.md"
+      ],
+      "notes": "OpenAI 官方 Three.js / React Three Fiber 3D 資產管線補充"
+    },
+    {
+      "id": "anthropics-skills-gif",
+      "target_skill": "project/code2video-suite",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "paths": {
+        "skills/slack-gif-creator": "b9e19e6f44773509fbdd7001d77ff41a49a486c1"
+      },
+      "baseline_date": "2026-04-20T21:38:16Z",
+      "integrated_into": [
+        "references/threejs-and-gif-guide.md"
+      ],
+      "notes": "Anthropic 官方 PIL 程式化動態 GIF 規格與縮檔指南"
+    },
+    {
+      "id": "skill-tts",
+      "target_skill": "project/audio-tts-suite",
+      "repo": "captjt/skill-tts",
+      "branch": "main",
+      "baseline_sha": "51ff049aa1c8c811fec12b1ebf6230456aa60536",
+      "baseline_date": "2026-10-15T15:52:03Z",
+      "integrated_into": [
+        "SKILL.md",
+        "references/tts-providers.md",
+        "references/audio-mastering-and-bgm.md",
+        "scripts/tts_mix.py"
+      ],
+      "notes": "聲音先行（配音、時間軸 JSON 與 FFmpeg -16 LUFS／BGM 閃避混音）上游參考基準"
+    },
+    {
+      "id": "stitch-skills",
+      "target_skill": "project/frontend-suite",
+      "repo": "google-labs-code/stitch-skills",
+      "branch": "main",
+      "baseline_sha": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "baseline_date": "2026-12-22T04:53:56Z",
+      "integrated_into": [
+        "SKILL.md",
+        "references/stitch-and-parallax.md"
+      ],
+      "notes": "Google Labs Stitch 技能庫（含 stitch-loop 多頁接力 Baton 模式與 Stitch Design 交接 SOP）"
+    },
+    {
+      "id": "claude-motion",
+      "target_skill": "project/code2video-suite",
+      "repo": "whaleyxbt/claude-motion",
+      "branch": "main",
+      "baseline_sha": "6f80380b91858dad66524a5b34e027dad656d538",
+      "baseline_date": "2026-11-08T05:43:10Z",
+      "integrated_into": [
+        "SKILL.md",
+        "references/motion-sound-and-review.md"
+      ],
+      "notes": "動效加減速曲線、彈簧參數、音效節奏對拍與 Contact Sheet 視覺幀檢查迴圈"
+    }
+  ],
+  "baseline_checks": []
+}

@@ -2,6 +2,17 @@
 
 This document contains advanced PDF processing features, detailed examples, and additional libraries not covered in the main skill instructions.
 
+## 目錄
+
+- [pypdfium2 Library (Apache/BSD License)](#pypdfium2-library-apachebsd-license)
+- [JavaScript Libraries](#javascript-libraries)
+- [Advanced Command-Line Operations](#advanced-command-line-operations)
+- [Advanced Python Techniques](#advanced-python-techniques)
+- [Complex Workflows](#complex-workflows)
+- [Performance Optimization Tips](#performance-optimization-tips)
+- [Troubleshooting Common Issues](#troubleshooting-common-issues)
+- [License Information](#license-information)
+
 ## pypdfium2 Library (Apache/BSD License)
 
 ### Overview
@@ -39,7 +50,8 @@ import pypdfium2 as pdfium
 
 pdf = pdfium.PdfDocument("document.pdf")
 for i, page in enumerate(pdf):
-    text = page.get_text()
+    textpage = page.get_textpage()
+    text = textpage.get_text_range()
     print(f"Page {i+1} text length: {len(text)} chars")
 ```
 
@@ -533,7 +545,7 @@ with open("cropped.pdf", "wb") as output:
 - Process pages individually with pypdfium2
 
 ### 2. For Text Extraction
-- `pdftotext -bbox-layout` is fastest for plain text extraction
+- `pdftotext` is fastest for plain text extraction
 - Use pdfplumber for structured data and tables
 - Avoid `pypdf.extract_text()` for very large documents
 

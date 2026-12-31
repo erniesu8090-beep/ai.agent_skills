@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-12-27（住家開發機）
+> 最後更新：2026-12-31（住家開發機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔
 
 ## 一、目前階段
@@ -35,6 +35,10 @@
 22. 納管並濃縮繁中化 `global/notebooklm/`（`notebooklm-py` CLI v0.8.7，2026-12-11）：針對本機 `notebooklm.exe` v0.8.7 最新版官方技能進行濃縮繁中化，產出符合 24KB 上限與單行 `description` 規範之 `global/notebooklm/SKILL.md`（納入 `master_token.json` 無頭認證、`--passive` 唯讀診斷、`source wait` exit 2 vs `artifact`/`research wait` exit 1 區分、`language set` 權限邊界、`mind-map` 免 `artifact wait`、`--run-id` 並發研究、`usage`/`copy`/`collection`/`artifact retry` 新指令與 `resolve_chat_reference_passage()` Python API）；更新 `deploy_global_skills.bat` / `.sh`、`README.md` 與 `AGENTS.md`，並完成 `--strict` 驗證與四大 Agent 全域同步。
 23. 收錄全域技能 `global/flash-model-align/`（2026-12-20）：從參考資料夾完整收錄 `SKILL.md`、`.geminiignore`、`references/manifest_and_undo_guide.md` 與 `scripts/safe_ops.py`（排除 `__pycache__`），將 Windows Python 指令由 `py -3.13` 修正為跨版本相容的 `python`（相容 Python 3.10+）；升級 `deploy_global_skills.bat` / `.sh` 支援同步 `references/` 子目錄至四大 Agent，並同步更新 `AGENTS.md`、`README.md` 與通過驗證。
 24. 全套收錄 `google-gemini/demolab`、`frontend-suite` 升格全域並取消暖米白寫死（2026-12-27）：將 `project/frontend-suite/` 整包移至 `global/frontend-suite/`，整合 `gemini-frontend-design`（首屏依用途分流、3 字級紀律、`tabular-nums`、零裝飾雜訊與依主題選色）並放寬 `SKILL.md`、`anti-slop-gates.md`、`design-system-spec.md`、`unslop-audit.md` 與 `slop_lint.py` 寫死之暖米白/炭黑預設與純白底警告；收錄 `global/deep-research/`、`project/research-visuals/`（在地化生圖優先順序）與 `project/nano-banana-parallax/`（拆分 `references/parallax-engineering.md` 使主 `SKILL.md` 低於 24KB）；升級 `deploy_global_skills.bat`/`.sh` 支援 `USAGE.md`、`themes/`、`examples/` 並聯動更新 `ai.agent_rules`。
+25. 參考並吸收外部 `ai-skill` 分支全套精華（2026-12-31）：收入 6 個新技能至 `project/`（`code2image-suite`、`code2video-suite`、`audio-tts-suite`、`mcp-builder`、`deploy-nas`、`gemini-app2agy-style`）；雙向融合升級 6 個既有技能（`.agents/skills/skill-creator` 補齊 `.geminiignore`/UTC 時間戳/資料夾名核對、`global/frontend-suite` 補入 11 領域離線 BM25 `search.py` + `data/*.csv` 與 6 視窗 `audit_ui.py` 並維持主題中立、`global/flash-model-align` 吸收防截斷/總數閉環/`-LiteralPath`/公文民國年月日模式與 `safe_ops.py` 長路徑、`project/document-skills` 同步上游更新與工程報告排版/NotebookLM 打包、`global/opencode-runner` 補 `OPENCODE_DISABLE_CLAUDE_CODE=1` 與限定範圍、`global/system-remnant-audit` 吸收深層陳舊子目錄巡檢與遞迴 `.bak` 分組）；導入 `scripts/pack4gemini.py`（+`.bat`/`.vbs`）與 `scripts/check_upstream.py`；升級 `deploy_global_skills.bat`/`.sh` 支援 `data/` 與 `.geminiignore` 同步，通過全庫嚴格驗證、腳本測試與全域部署回歸。
+26. 對齊外部版清空 `global/` 改為按需開關（2026-12-31）：將原 `global/` 內 7 個技能全數移至 `project/`（保留 `global/.gitkeep` 備用）；升級 `deploy_global_skills.bat`/`.sh` 為動態掃描 `global/`（空時略過），並將已降回 `project/` 的本機舊全域副本安全移至資源回收筒；同步更新 `scripts/upstream_sources.json`、`project/code2image-suite/SKILL.md`、`AGENTS.md`、`README.md` 與本檔。
+27. 收錄 24 個 Godot／遊戲開發全域技能至 `project/` 並移出全域（2026-12-31）：將原 `~/.gemini/config/skills/` 中的 8 個通用遊戲開發技能與 16 個 Godot 4.7 技能複製進 `project/`（將 `description` 收斂為單行以通過 `--strict`），再將全域原件安全移至 Windows 資源回收筒（全域僅留 `prompt-audit`）；全庫 47/47 通過 `quick_validate.py --strict`。
+28. 整併 24 個遊戲／Godot 技能為雙 Router 聚合套件（2026-12-31）：將 16 個 `godot-*` 整併為 `project/godot-suite/`（31 份參考檔 + `scripts/check_godot_project.py`），將 8 個通用遊戲開發技能整併為 `project/game-dev-suite/`（17 份參考檔），修正內部相對連結後 0 斷鏈，並將原 24 個分散資料夾移至 Windows 資源回收筒。
 
 ## 二、使用者已確認的事
 
@@ -181,3 +185,7 @@
 | 2026-12-06 | 住家開發機 | 吸收 google-labs-code/stitch-skills 離線精華併入 project/frontend-suite/：新增 references/design-system-spec.md（三維度氣氛光譜、DESIGN.md 七段式範本、原始碼反推與口語轉 UI 對照），擴充 anti-slop-gates.md 與 slop_lint.py 4 條新規則，完成 SKILL.md、README.md 與 PROGRESS.md 更新與完整自動驗證 |
 | 2026-12-27 | 住家開發機 | 升級 `deploy_global_skills.bat` / `.sh` 支援自動偵測 Claude Code 與 Codex（未安裝者自動 `[SKIP]` 不建目錄，無 Codex 時略過 `codex-imagegen-bridge`），新增 `--all` 強制全裝與 `NO_PAUSE` 環境變數，並與 `ai.agent_rules` 連動對齊 |
 | 2026-12-27 | 住家開發機 | 聯動 ai.agent_rules 全套收錄 google-gemini/demolab：將 frontend-suite 整合 gemini-frontend-design 並取消寫死暖米白/炭黑後整包升格至 global/；新增 global/deep-research、project/research-visuals 與 project/nano-banana-parallax（拆分 parallax-engineering.md 低於 24KB）；升級 deploy_global_skills.bat/.sh 並完成驗證與本機實裝 |
+| 2026-12-31 | 住家開發機 | 吸收外部 `Downloads/ai-skill` 全套精華：收入 6 個新技能至 `project/`、雙向融合 6 個既有技能、導入 `pack4gemini` 與 `check_upstream` 工具、升級 `deploy_global_skills.bat/.sh` 支援 `data/` 與 `.geminiignore` 同步，通過全套驗證與部署回歸 |
+| 2026-12-31 | 住家開發機 | 對齊外部版清空 `global/`（7 個技能全移至 `project/`，保留 `global/.gitkeep`）；升級 `deploy_global_skills.bat/.sh` 為動態掃描 `global/` 並將降回 `project/` 的舊全域副本安全移至資源回收筒；同步更新文件並完成全套驗證 |
+| 2026-12-31 | 住家開發機 | 將 24 個 Godot 4.7／遊戲開發全域技能移入 `project/` 並修正單行 `description`，全域原件移至 Windows 資源回收筒（僅留 `prompt-audit`）；全庫 47/47 通過 `--strict` 驗證 |
+| 2026-12-31 | 住家開發機 | 將 24 個技能整併為 `project/godot-suite/`（16 合 1）與 `project/game-dev-suite/`（8 合 1）Router 聚合套件，驗證 0 斷鏈與 `--strict` 通過後將原分散資料夾移至回收筒 |

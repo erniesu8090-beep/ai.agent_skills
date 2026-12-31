@@ -47,29 +47,49 @@ if "%IS_CONTROLLED%"=="1" (
     )
 )
 
-for %%S in (opencode-runner system-remnant-audit notebooklm flash-model-align frontend-suite deep-research) do (
-    call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
-    call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
-    if "!HAS_CLAUDE!"=="1" call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
-    if "!HAS_CODEX!"=="1" call :deploy_skill "%%S" "%USERPROFILE%\.codex\skills\%%S" || goto :fail
+set "GLOBAL_COUNT=0"
+for /d %%D in ("%CD%\global\*") do (
+    if exist "%%~fD\SKILL.md" (
+        set /a GLOBAL_COUNT+=1
+        set "SNAME=%%~nxD"
+        if /i "!SNAME!"=="codex-imagegen-bridge" (
+            if "!HAS_CODEX!"=="1" (
+                call :deploy_skill "!SNAME!" "%USERPROFILE%\.gemini\config\skills\!SNAME!" || goto :fail
+                call :deploy_skill "!SNAME!" "%USERPROFILE%\.config\opencode\skills\!SNAME!" || goto :fail
+                if "!HAS_CLAUDE!"=="1" call :deploy_skill "!SNAME!" "%USERPROFILE%\.claude\skills\!SNAME!" || goto :fail
+            ) else (
+                echo [SKIP] codex-imagegen-bridge skipped ^(Codex not detected^).
+            )
+        ) else (
+            call :deploy_skill "!SNAME!" "%USERPROFILE%\.gemini\config\skills\!SNAME!" || goto :fail
+            call :deploy_skill "!SNAME!" "%USERPROFILE%\.config\opencode\skills\!SNAME!" || goto :fail
+            if "!HAS_CLAUDE!"=="1" call :deploy_skill "!SNAME!" "%USERPROFILE%\.claude\skills\!SNAME!" || goto :fail
+            if "!HAS_CODEX!"=="1" call :deploy_skill "!SNAME!" "%USERPROFILE%\.codex\skills\!SNAME!" || goto :fail
+        )
+    )
 )
-if "%IS_CONTROLLED%"=="0" (
+if "%GLOBAL_COUNT%"=="0" (
+    echo [INFO] No global skills found under %CD%\global\; skipping global deployment.
+) else if "%IS_CONTROLLED%"=="0" (
     if "!HAS_CLAUDE!"=="0" echo [SKIP] Claude Code not detected ^(use --all to force^).
     if "!HAS_CODEX!"=="0" echo [SKIP] Codex not detected ^(use --all to force^).
 )
-if "!HAS_CODEX!"=="1" (
-    for %%S in (codex-imagegen-bridge) do (
-        call :deploy_skill "%%S" "%USERPROFILE%\.gemini\config\skills\%%S" || goto :fail
-        call :deploy_skill "%%S" "%USERPROFILE%\.config\opencode\skills\%%S" || goto :fail
-        if "!HAS_CLAUDE!"=="1" call :deploy_skill "%%S" "%USERPROFILE%\.claude\skills\%%S" || goto :fail
+
+rem Move demoted global skills (now in project/) to Recycle Bin
+for /d %%D in ("%CD%\project\*") do (
+    if exist "%%~fD\SKILL.md" (
+        call :trash_path "%USERPROFILE%\.gemini\config\skills\%%~nxD"
+        call :trash_path "%USERPROFILE%\.config\opencode\skills\%%~nxD"
+        call :trash_path "%USERPROFILE%\.claude\skills\%%~nxD"
+        call :trash_path "%USERPROFILE%\.codex\skills\%%~nxD"
     )
-) else (
-    echo [SKIP] codex-imagegen-bridge skipped ^(Codex not detected^).
 )
-call :remove_deprecated_skill "%USERPROFILE%\.claude\skills\frontend-design"
-call :remove_deprecated_skill "%USERPROFILE%\.gemini\config\skills\frontend-design"
-call :remove_deprecated_skill "%USERPROFILE%\.codex\skills\frontend-design"
-call :remove_deprecated_skill "%USERPROFILE%\.config\opencode\skills\frontend-design"
+
+rem Move deprecated global skills to Recycle Bin
+call :trash_path "%USERPROFILE%\.claude\skills\frontend-design"
+call :trash_path "%USERPROFILE%\.gemini\config\skills\frontend-design"
+call :trash_path "%USERPROFILE%\.codex\skills\frontend-design"
+call :trash_path "%USERPROFILE%\.config\opencode\skills\frontend-design"
 
 echo.
 echo [DONE] Global skills deployed successfully.
@@ -96,6 +116,16 @@ if exist "%SRC_DIR%\LICENSE.txt" (
 
 if exist "%SRC_DIR%\USAGE.md" (
     call :sync_file "%SRC_DIR%\USAGE.md" "%TARGET_DIR%\USAGE.md" || exit /b 1
+)
+
+if exist "%SRC_DIR%\.geminiignore" (
+    call :sync_file "%SRC_DIR%\.geminiignore" "%TARGET_DIR%\.geminiignore" || exit /b 1
+)
+
+if exist "%SRC_DIR%\data" (
+    for %%F in ("%SRC_DIR%\data\*") do (
+        call :sync_file "%%~fF" "%TARGET_DIR%\data\%%~nxF" || exit /b 1
+    )
 )
 
 if exist "%SRC_DIR%\scripts" (
@@ -149,11 +179,14 @@ if exist "%F_DST%" (
 )
 exit /b 0
 
-:remove_deprecated_skill
-set "DEP_DIR=%~1"
-if exist "%DEP_DIR%" (
-    rmdir /s /q "%DEP_DIR%" >nul 2>&1
-    echo [REMOVED] %DEP_DIR%
+:trash_path
+set "TRASH_TARGET=%~1"
+if not exist "%TRASH_TARGET%" exit /b 0
+powershell -NoProfile -Command "Add-Type -AssemblyName Microsoft.VisualBasic; $p = $env:TRASH_TARGET; if (Test-Path -LiteralPath $p) { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($p, 'OnlyErrorDialogs', 'SendToRecycleBin') }"
+if exist "%TRASH_TARGET%" (
+    echo [WARN] Failed to move to Recycle Bin: %TRASH_TARGET%
+) else (
+    echo [TRASH] Moved to Recycle Bin: %TRASH_TARGET%
 )
 exit /b 0
 

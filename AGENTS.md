@@ -6,7 +6,7 @@
 ## 專案用途
 
 各 AI Agent（Claude Code、Antigravity、OpenCode）的技能母本庫（與 `ai.agent_rules` 規則母本庫對稱）。
-集中維護全域技能母本（`global/opencode-runner`、`global/system-remnant-audit`、`global/codex-imagegen-bridge`、`global/notebooklm`、`global/flash-model-align`、`global/frontend-suite`、`global/deep-research`）與專案備用技能母本（`project/` 辦公文檔、研究視覺化、視差敘事、生圖、影音等），供跨專案複用與部署。
+目前 `global/` 留空（保留 `global/.gitkeep` 備用，改由按需開關）；所有技能母本（含 `opencode-runner`、`system-remnant-audit`、`codex-imagegen-bridge`、`notebooklm`、`flash-model-align`、`frontend-suite`、`deep-research`、`document-skills` 等）統一收納於 `project/`，供跨專案按需複製或側欄開關。
 
 ## 目標執行環境
 
@@ -25,7 +25,7 @@
 
 ## 修改後的驗證方式
 
-1. 確認各技能目錄結構完整，`SKILL.md` 格式符合標準 frontmatter（可用 `python .agents/skills/skill-creator/scripts/quick_validate.py <skill_dir>` 驗證）。
-2. 檢查 Python 腳本語法正確與唯讀健檢可執行：`python -m py_compile project/gemini-web-imagegen/scripts/gemini_web_gen.py global/system-remnant-audit/scripts/audit_remnants.py global/flash-model-align/scripts/safe_ops.py global/frontend-suite/scripts/slop_lint.py project/research-visuals/scripts/nb3.py` 及 `python global/system-remnant-audit/scripts/audit_remnants.py`。
-3. 執行全域技能部署測試：`cmd /c "echo. | deploy_global_skills.bat"`，確認部署結果符合本機身分——非管制機自動偵測 Claude Code 與 Codex（有裝才部署至 `~/.claude/skills/` 與 `~/.codex/skills/`，有裝 Codex 才部署 `codex-imagegen-bridge`；加 `--all` 可強制全裝四大目錄）；管制機（自動偵測 `GEMINI.md` 之 `THIS MACHINE: controlled` 或傳入 `controlled` 參數）僅同步 Antigravity 與 OpenCode 兩家，並略過 `codex-imagegen-bridge`。支援 `NO_PAUSE=1` 略過結束暫停。
-4. 確保無機密檔案（如 cookies.json、.env）被納入版控。
+1. 確認各技能目錄結構完整，`SKILL.md` 格式符合標準 frontmatter（可用 `python .agents/skills/skill-creator/scripts/quick_validate.py <skill_dir> --strict` 驗證）。
+2. 檢查 Python 腳本語法正確與工具可執行：`python -m py_compile` 涵蓋 `scripts/pack4gemini.py`、`scripts/check_upstream.py` 及各技能 `scripts/*.py`；執行 `python project/system-remnant-audit/scripts/audit_remnants.py`、`python project/frontend-suite/scripts/search.py "fintech dashboard" --domain color --max-results 2`、`python project/frontend-suite/scripts/audit_ui.py --self-test`、`python project/code2image-suite/scripts/render_html_png.py --self-test`、`python project/code2video-suite/scripts/make_frame_grid.py --self-test`、`python project/audio-tts-suite/scripts/tts_mix.py --self-test` 及 `python scripts/pack4gemini.py --list`。
+3. 執行部署測試：`cmd /c "set NO_PAUSE=1 && deploy_global_skills.bat"`，確認腳本動態掃描 `global/`（目前為空時顯示略過），並將已降回 `project/` 的本機舊全域副本安全移至資源回收筒；若未來有技能放回 `global/`，仍依本機身分自動分流（管制機僅部署 Antigravity 與 OpenCode 兩家，略過 `codex-imagegen-bridge`；非管制機自動偵測 Claude Code 與 Codex，加 `--all` 可強制全裝四大目錄）。支援 `NO_PAUSE=1` 略過結束暫停。
+4. 確保無機密檔案（如 cookies.json、.env）或暫存檔（`__pycache__`、`upload2gemini/*.zip`）被納入版控。
