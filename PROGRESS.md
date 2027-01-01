@@ -40,6 +40,7 @@
 27. 收錄 24 個 Godot／遊戲開發全域技能至 `project/` 並移出全域（2026-12-31）：將原 `~/.gemini/config/skills/` 中的 8 個通用遊戲開發技能與 16 個 Godot 4.7 技能複製進 `project/`（將 `description` 收斂為單行以通過 `--strict`），再將全域原件安全移至 Windows 資源回收筒（全域僅留 `prompt-audit`）；全庫 47/47 通過 `quick_validate.py --strict`。
 28. 整併 24 個遊戲／Godot 技能為雙 Router 聚合套件（2026-12-31）：將 16 個 `godot-*` 整併為 `project/godot-suite/`（31 份參考檔 + `scripts/check_godot_project.py`），將 8 個通用遊戲開發技能整併為 `project/game-dev-suite/`（17 份參考檔），修正內部相對連結後 0 斷鏈，並將原 24 個分散資料夾移至 Windows 資源回收筒。
 29. 新增專案治理三核心 Router 聚合套件 `project/project-governance-suite/`（2027-01-01）：整合 Lauren Tan（`@poteto` / `pstack`）提出之 `/design-principles`、`/project-goals`、`/empirical-research` 三支柱指南與即用範本，明訂與既有 `AGENTS.md`/`SPEC.md`/`PROGRESS.md` 的分工邊界與回寫閉環，並通過 `quick_validate.py --strict`、斷鏈檢查與 `pack4gemini.py --list` 驗證。
+30. 升級對齊 Three.js r188 規範（2027-01-01）：將 `project/threejs/SKILL.md` 由 r170 升至 r188（CDN 改 `three@0.188.0`、範本改 `PCFShadowMap` / `ACESFilmicToneMapping` / `THREE.Timer` + `setAnimationLoop`，補 WebGPU/TSL 入口與 r188 棄用對照表，原 r170 繁中文件保留為基礎觀念參考）；同步於 `project/code2video-suite/references/threejs-and-gif-guide.md` 補齊 r188 破壞性變更（`LightProbeGrid`、移除 27 個舊後處理 pass、TSL `positionGeometry`、`GPUTimer`、`LOD.transition`、`renderer.info.resources`），並更新 `README.md` 與本檔。
 
 ## 二、使用者已確認的事
 
@@ -191,3 +192,4 @@
 | 2026-12-31 | 住家開發機 | 將 24 個 Godot 4.7／遊戲開發全域技能移入 `project/` 並修正單行 `description`，全域原件移至 Windows 資源回收筒（僅留 `prompt-audit`）；全庫 47/47 通過 `--strict` 驗證 |
 | 2026-12-31 | 住家開發機 | 將 24 個技能整併為 `project/godot-suite/`（16 合 1）與 `project/game-dev-suite/`（8 合 1）Router 聚合套件，驗證 0 斷鏈與 `--strict` 通過後將原分散資料夾移至回收筒 |
 | 2027-01-01 | 住家開發機 | 新增 `project/project-governance-suite/`（3 合 1）Router 聚合套件（整合 `/design-principles`、`/project-goals`、`/empirical-research` 三支柱指南與範本），同步更新 `README.md` 與本檔並通過嚴格驗證 |
+| 2027-01-01 | 住家開發機 | 升級 `project/threejs/` 至 Three.js r188（對齊 `PCFShadowMap`、`THREE.Timer`、`setAnimationLoop` 與 WebGPU/TSL 入口，保留 r170 繁中文件作基礎參考），並補齊 `code2video-suite` 之 r188 破壞性變更，同步更新 `README.md` 與本檔 |

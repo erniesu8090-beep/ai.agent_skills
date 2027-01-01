@@ -34,6 +34,10 @@
 | `build/three.min.js` | ES Module + `importmap` |
 | 手動 `requestAnimationFrame` | `renderer.setAnimationLoop(animate)` |
 | `renderAsync` | `await renderer.init()` 後走標準 `render` |
+| `LightProbe` | `LightProbeGrid` |
+| 舊版 WebGL 後處理 pass / shader（r188 已移除 27 個） | Node / TSL 後處理管線 |
+| TSL `material.positionNode` 內對 `SkinnedMesh` 用 `positionLocal` | `positionGeometry` |
+| WebGPU `trackTimestamp` | `GPUTimer` |
 
 其他高頻地雷：
 - **`mixer.update(delta)` 順序**：必須**早於**任何手動覆寫骨骼角度的程式，否則修改會被下一行動畫更新蓋掉。
@@ -44,7 +48,8 @@
 - **視錐剔除誤判**：頂點位移或 `InstancedMesh` / `SkinnedMesh` 變形後，記得執行 `computeBoundingSphere()` 或設 `frustumCulled = false`。
 - **WebGPU 透明背景**：畫布預設透明，記得明確設定 `scene.background`。
 - **CubeCamera 自拍**：呼叫 `CubeCamera.update()` 前先隱藏反射物件自身網格。
-- **除錯工具**：觀察 `renderer.info`（Draw Calls / 三角形數），複雜著色器異常可用 SpectorJS 檢查。
+- **LOD 平滑過渡（r188）**：啟用 `LOD.transition = true` 可搭配 TSL（`lodTransition` / `lodDither`）做到平滑交叉淡入淡出，避免單幀幾何跳變。
+- **除錯工具**：觀察 `renderer.info`（Draw Calls / 三角形數）與 `renderer.info.resources`（r188 資源配置追蹤），複雜著色器異常可用 SpectorJS 檢查。
 
 > **註**：若需把即時 Three.js 畫面轉成 MP4，需搭配瀏覽器螢幕錄製或逐幀 `canvas.toDataURL()` 匯出 PNG 序列後由 FFmpeg 封裝（固定步長 `delta` 以確保不掉幀）。
 

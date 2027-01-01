@@ -38,7 +38,7 @@
 | `project/gh-fix-ci/` | GitHub PR Checks & CI Fixer | 專案備用 | OpenAI 官方 | 排查並修復 GitHub Actions 失敗的 PR checks，自動提取錯誤日誌摘要、擬定修復計畫並驗證。 |
 | `project/gemini-web-imagegen/` | Gemini Web Image Generator CLI | 專案備用 | 自訂 | 沿用 gemini.google.com 網頁登入額度的免 API 金鑰 2K 生圖與圖生圖工具（需要時放入專案）。 |
 | `project/google-flow-bridge/` | Google Flow Bridge | 專案備用 | 自訂 | 自動化調用 Google Flow 生成 Nano Banana 2K 圖片或 Veo MP4 影片（需要時放入專案）。 |
-| `project/threejs/` | Three.js r170 Web 3D Suite | 專案備用 | 自訂 | Three.js r170 現代 Web 3D 開發與模型檢視器指引（含最新繁中文件、Import Map 單檔架構、GLTF 載入與效能最佳化）。 |
+| `project/threejs/` | Three.js r188 Web 3D Suite | 專案備用 | 自訂 | Three.js r188 現代 Web 3D 開發與模型檢視器指引（涵蓋 Import Map 單檔架構、WebGL/WebGPU 現代渲染規範、GLTF 載入、r188 棄用防坑清單與離線環境支援）。 |
 | `project/code2image-suite/` | Code2Image Suite | 專案備用 | Anthropic / OpenAI / Google / `diagram-design` / `excalidraw-diagram-skill` | 純程式碼轉高解析靜圖、出版級 HTML+SVG 架構圖、統計數據圖表、海報與 p5.js 生成藝術、可編輯 `.excalidraw` JSON 與 Draw.io XML（附 `scripts/render_html_png.py` 2x 截圖與 `.geminiignore`）。 |
 | `project/code2video-suite/` | Code2Video Suite | 專案備用 | `hyperframes` / `remotion` / `manim_skill` / `threejs-skills` / `claude-motion` | 純程式碼轉影片與動效套件（HyperFrames 免訂閱首選、Remotion、Manim CE、Three.js 3D 與 GIF），含動效曲線、音效對拍與 `scripts/make_frame_grid.py` 抽幀拼圖自檢。 |
 | `project/audio-tts-suite/` | Audio & TTS Suite | 專案備用 | 參考 `captjt/skill-tts` | 聲音先行管線：多引擎 TTS 選型、時間軸 JSON 契約與 FFmpeg `-16 LUFS`／`sidechaincompress` BGM 閃避混音（附 `scripts/tts_mix.py` 與 `.geminiignore`）。 |
