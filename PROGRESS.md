@@ -1,6 +1,6 @@
 # PROGRESS　進度與交接
 
-> 最後更新：2026-12-31（住家開發機）
+> 最後更新：2027-01-01（住家開發機）
 > 新對話接手：先讀 `AGENTS.md` → 本檔
 
 ## 一、目前階段
@@ -39,6 +39,7 @@
 26. 對齊外部版清空 `global/` 改為按需開關（2026-12-31）：將原 `global/` 內 7 個技能全數移至 `project/`（保留 `global/.gitkeep` 備用）；升級 `deploy_global_skills.bat`/`.sh` 為動態掃描 `global/`（空時略過），並將已降回 `project/` 的本機舊全域副本安全移至資源回收筒；同步更新 `scripts/upstream_sources.json`、`project/code2image-suite/SKILL.md`、`AGENTS.md`、`README.md` 與本檔。
 27. 收錄 24 個 Godot／遊戲開發全域技能至 `project/` 並移出全域（2026-12-31）：將原 `~/.gemini/config/skills/` 中的 8 個通用遊戲開發技能與 16 個 Godot 4.7 技能複製進 `project/`（將 `description` 收斂為單行以通過 `--strict`），再將全域原件安全移至 Windows 資源回收筒（全域僅留 `prompt-audit`）；全庫 47/47 通過 `quick_validate.py --strict`。
 28. 整併 24 個遊戲／Godot 技能為雙 Router 聚合套件（2026-12-31）：將 16 個 `godot-*` 整併為 `project/godot-suite/`（31 份參考檔 + `scripts/check_godot_project.py`），將 8 個通用遊戲開發技能整併為 `project/game-dev-suite/`（17 份參考檔），修正內部相對連結後 0 斷鏈，並將原 24 個分散資料夾移至 Windows 資源回收筒。
+29. 新增專案治理三核心 Router 聚合套件 `project/project-governance-suite/`（2027-01-01）：整合 Lauren Tan（`@poteto` / `pstack`）提出之 `/design-principles`、`/project-goals`、`/empirical-research` 三支柱指南與即用範本，明訂與既有 `AGENTS.md`/`SPEC.md`/`PROGRESS.md` 的分工邊界與回寫閉環，並通過 `quick_validate.py --strict`、斷鏈檢查與 `pack4gemini.py --list` 驗證。
 
 ## 二、使用者已確認的事
 
@@ -189,3 +190,4 @@
 | 2026-12-31 | 住家開發機 | 對齊外部版清空 `global/`（7 個技能全移至 `project/`，保留 `global/.gitkeep`）；升級 `deploy_global_skills.bat/.sh` 為動態掃描 `global/` 並將降回 `project/` 的舊全域副本安全移至資源回收筒；同步更新文件並完成全套驗證 |
 | 2026-12-31 | 住家開發機 | 將 24 個 Godot 4.7／遊戲開發全域技能移入 `project/` 並修正單行 `description`，全域原件移至 Windows 資源回收筒（僅留 `prompt-audit`）；全庫 47/47 通過 `--strict` 驗證 |
 | 2026-12-31 | 住家開發機 | 將 24 個技能整併為 `project/godot-suite/`（16 合 1）與 `project/game-dev-suite/`（8 合 1）Router 聚合套件，驗證 0 斷鏈與 `--strict` 通過後將原分散資料夾移至回收筒 |
+| 2027-01-01 | 住家開發機 | 新增 `project/project-governance-suite/`（3 合 1）Router 聚合套件（整合 `/design-principles`、`/project-goals`、`/empirical-research` 三支柱指南與範本），同步更新 `README.md` 與本檔並通過嚴格驗證 |

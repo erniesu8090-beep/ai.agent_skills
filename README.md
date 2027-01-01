@@ -15,7 +15,7 @@
 | 技能分類 | 範圍與生命週期 | 存放與部署方式 | 收錄技能 |
 |---|---|---|---|
 | **全域技能 (Global)** | 跨所有專案通用、所有 Agent 隨時調用的規範與核心能力。 | 由本倉庫一鍵部署至使用者全域目錄：<br>• `~/.claude/skills/`<br>• `~/.gemini/config/skills/`<br>• `~/.codex/skills/`（不含 `codex-imagegen-bridge`）<br>• `~/.config/opencode/skills/` | • （目前留空，保留 `global/.gitkeep` 備用，改由按需開關） |
-| **專案專屬技能 (Project-specific)** | 僅特定業務專案會用到的專用工具與流程母本（亦可透過側欄開關按需啟用）。 | 平時於本倉庫作為**備用範本**；當特定專案需要時，複製至該專案的 `.agents/skills/` 內隨專案 Git 倉庫版控。 | • `project/opencode-runner/`<br>• `project/system-remnant-audit/`<br>• `project/codex-imagegen-bridge/`<br>• `project/notebooklm/`<br>• `project/flash-model-align/`<br>• `project/frontend-suite/`<br>• `project/deep-research/`<br>• `project/document-skills/`<br>• `project/notebook-suite/`<br>• `project/cli-creator/`<br>• `project/gh-fix-ci/`<br>• `project/gemini-web-imagegen/`<br>• `project/google-flow-bridge/`<br>• `project/threejs/`<br>• `project/research-visuals/`<br>• `project/nano-banana-parallax/`<br>• `project/code2image-suite/`<br>• `project/code2video-suite/`<br>• `project/audio-tts-suite/`<br>• `project/mcp-builder/`<br>• `project/deploy-nas/`<br>• `project/gemini-app2agy-style/`<br>• `project/godot-suite/`（16 合 1）<br>• `project/game-dev-suite/`（8 合 1） |
+| **專案專屬技能 (Project-specific)** | 僅特定業務專案會用到的專用工具與流程母本（亦可透過側欄開關按需啟用）。 | 平時於本倉庫作為**備用範本**；當特定專案需要時，複製至該專案的 `.agents/skills/` 內隨專案 Git 倉庫版控。 | • `project/opencode-runner/`<br>• `project/system-remnant-audit/`<br>• `project/codex-imagegen-bridge/`<br>• `project/notebooklm/`<br>• `project/flash-model-align/`<br>• `project/frontend-suite/`<br>• `project/deep-research/`<br>• `project/document-skills/`<br>• `project/notebook-suite/`<br>• `project/cli-creator/`<br>• `project/gh-fix-ci/`<br>• `project/gemini-web-imagegen/`<br>• `project/google-flow-bridge/`<br>• `project/threejs/`<br>• `project/research-visuals/`<br>• `project/nano-banana-parallax/`<br>• `project/code2image-suite/`<br>• `project/code2video-suite/`<br>• `project/audio-tts-suite/`<br>• `project/mcp-builder/`<br>• `project/deploy-nas/`<br>• `project/gemini-app2agy-style/`<br>• `project/godot-suite/`（16 合 1）<br>• `project/game-dev-suite/`（8 合 1）<br>• `project/project-governance-suite/`（3 合 1） |
 
 ---
 
@@ -47,6 +47,7 @@
 | `project/gemini-app2agy-style/` | Antigravity Engineering Discipline (Gemini App) | 專案備用 | 自訂 | 專供 Google Gemini App（對話／任務通用版）的工程紀律技能：先規劃確認、三級查證反幻覺、遠端實測停損與類 Artifact 結構化交付。 |
 | `project/godot-suite/` | Godot 4.7 Suite (16-in-1) | 專案備用 | 社群／既有全域整併 | Godot 4.7 十六合一路由套件（2D/3D、GDScript、C#、場景節點、訊號、物理、動畫、音訊、UI Control、TileMap、Shader、多人連線、匯出、資源與無頭測試，附 `scripts/check_godot_project.py`）。 |
 | `project/game-dev-suite/` | Game Dev Suite (8-in-1) | 專案備用 | 社群／既有全域整併 | 跨引擎通用遊戲開發八合一路由套件（音訊設計、遊戲 AI 與尋路、打擊感、UI/UX、輸入緩衝與無障礙、效能預算、存檔版本遷移與著色器）。 |
+| `project/project-governance-suite/` | Project Governance Suite (3-in-1) | 專案備用 | 自訂（借鏡 Lauren Tan / @poteto `pstack` 理念） | 專案治理三核心路由套件：整合設計原則（`/design-principles` 衝突取捨規則與硬約束升格）、專案目標（`/project-goals` 子系統量化指標與 Non-goals）與實證調研（`/empirical-research` 最小成本原型驗證與回寫閉環）。 |
 
 > **來源說明**：
 > - **Anthropic 官方**：引用自 Anthropic 官方開源技能庫 [`anthropics/skills`](https://github.com/anthropics/skills)。
@@ -56,6 +57,7 @@
 > - **Google Gemini DemoLab**：`project/deep-research/`、`project/frontend-suite/references/gemini-frontend-design.md`、`project/research-visuals/` 與 `project/nano-banana-parallax/` 收錄或改編自 [`google-gemini/demolab`](https://github.com/google-gemini/demolab)（Apache-2.0 授權）。
 > - **Stitch Skills（離線精華）**：`project/frontend-suite/references/design-system-spec.md` 與 `slop_lint.py` 4 條新增規則吸收並去 MCP 化改編自 Google Labs [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills)（Apache-2.0 授權）。
 > - **自訂**：本工作區依特定工作流或跨引擎需求自研之專案與全域規範。
+> - **專案治理三核心（理念參考）**：`project/project-governance-suite/` 參考 Lauren Tan（`@poteto` / `pstack`）提出之 `/design-principles`、`/project-goals`、`/empirical-research` 三大核心 Skill 理念在地化設計。
 
 ---
 
